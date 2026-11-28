@@ -4,6 +4,8 @@ A web page that installs the Navigate firmware on a board straight from the brow
 
 The gyro compass ("Giroscopio Esp-Now": ESP32 + BNO08x sending over ESP-NOW) is built from `giroscopio-bno08x/` in the [Esp-Now](https://github.com/digitalimpresys/Esp-Now) repository, whose workflow also leaves `giroscopio-espnow.bin` in its `firmware` branch.
 
+The Heltec node (V3 and V2) is built from its own repository, [Navigate-heltec-node](https://github.com/digitalimpresys/Navigate-heltec-node) (it used to be the `navplotter-heltec/` folder of Navplotter-tdeck-plus): `tools/build.py` expects it cloned as `navigate-heltec-node/` next to the other projects, and its workflow leaves `heltec-v3-node.bin` and `heltec-v2-node.bin` in its `firmware` branch.
+
 The Raspberry Pi Pico W is not an ESP board: the page offers its `.uf2` file, to be dragged onto the `RPI-RP2` drive.
 
 ## Files
