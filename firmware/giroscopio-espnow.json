@@ -1,0 +1,16 @@
+{
+ "name": "Navigate Giroscopio Esp-Now",
+ "version": "1.0.0 prua, sbandamento, beccheggio e accostata via ESP-NOW (canale 1)",
+ "new_install_prompt_erase": true,
+ "builds": [
+  {
+   "chipFamily": "ESP32",
+   "parts": [
+    {
+     "path": "giroscopio-espnow.bin",
+     "offset": 0
+    }
+   ]
+  }
+ ]
+}

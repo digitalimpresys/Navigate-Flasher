@@ -1,5 +1,5 @@
 {
- "name": "NavPlotter display, Waveshare LCD 4",
+ "name": "Navigate display, Waveshare LCD 4",
  "version": "0.3.0",
  "new_install_prompt_erase": true,
  "builds": [

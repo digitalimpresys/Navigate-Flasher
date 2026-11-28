@@ -1,6 +1,8 @@
-# NavPlotter installer
+# Navigate installer
 
-A web page that installs the NavPlotter firmware on a board straight from the browser, for people who do not want to deal with repositories and compilers. It uses [ESP Web Tools](https://esphome.github.io/esp-web-tools/): Chrome or Edge on a computer, a USB cable, one button per board.
+A web page that installs the Navigate firmware on a board straight from the browser, for people who do not want to deal with repositories and compilers. It uses [ESP Web Tools](https://esphome.github.io/esp-web-tools/): Chrome or Edge on a computer, a USB cable, one button per board.
+
+The gyro compass ("Giroscopio Esp-Now": ESP32 + BNO08x sending over ESP-NOW) is built from `giroscopio-bno08x/` in the [Esp-Now](https://github.com/digitalimpresys/Esp-Now) repository, whose workflow also leaves `giroscopio-espnow.bin` in its `firmware` branch.
 
 The Raspberry Pi Pico W is not an ESP board: the page offers its `.uf2` file, to be dragged onto the `RPI-RP2` drive.
 

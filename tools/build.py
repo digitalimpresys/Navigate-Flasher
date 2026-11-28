@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Builds every NavPlotter firmware and prepares the files the web flasher page serves.
+"""Builds every Navigate firmware and prepares the files the web flasher page serves.
 
 For each board: runs PlatformIO in its project, merges boot loader, partition table and application into
 one image (firmware/<id>.bin) and writes the manifest ESP Web Tools reads (firmware/<id>.json).
@@ -24,16 +24,20 @@ BOARDS = [
     ("heltec-v2-node", "Navigate node, Heltec V2", "plotter-tdeck/navplotter-heltec", "heltec_wifi_lora_32_V2", "ESP32", "esp32"),
     ("heltec-v3-segnalatore", "Segnalatore, Heltec V3", "navplotter-segnalatore", "heltec_wifi_lora_32_V3", "ESP32-S3", "esp32s3"),
     ("heltec-v2-segnalatore", "Segnalatore, Heltec V2", "navplotter-segnalatore", "heltec_wifi_lora_32_V2", "ESP32", "esp32"),
-    ("heltec-v4-modem", "NavPlotter Linux modem, Heltec V4", "navplotter-linux/firmware/heltec-modem", "heltec_wifi_lora_32_V4", "ESP32-S3", "esp32s3"),
-    ("heltec-v2-modem", "NavPlotter Linux modem, Heltec V2", "navplotter-linux/firmware/heltec-modem", "heltec_wifi_lora_32_V2", "ESP32", "esp32"),
-    ("esp32-32e", "NavPlotter ESP32-32E", "navplotter-esp32-32e", "esp32-32e", "ESP32", "esp32"),
-    ("waveshare-lcd4", "NavPlotter display, Waveshare LCD 4", "navplotter-waveshare-lcd4", "waveshare-lcd4", "ESP32-S3", "esp32s3"),
+    ("heltec-v4-modem", "Navigate Linux modem, Heltec V4", "navplotter-linux/firmware/heltec-modem", "heltec_wifi_lora_32_V4", "ESP32-S3", "esp32s3"),
+    ("heltec-v2-modem", "Navigate Linux modem, Heltec V2", "navplotter-linux/firmware/heltec-modem", "heltec_wifi_lora_32_V2", "ESP32", "esp32"),
+    ("esp32-32e", "Navigate ESP32-32E", "navplotter-esp32-32e", "esp32-32e", "ESP32", "esp32"),
+    ("waveshare-lcd4", "Navigate display, Waveshare LCD 4", "navplotter-waveshare-lcd4", "waveshare-lcd4", "ESP32-S3", "esp32s3"),
+    ("giroscopio-espnow", "Navigate Giroscopio Esp-Now", "esp-now/giroscopio-bno08x", "esp32dev", "ESP32", "esp32"),
 ]
 PICO = ("pico-w", "navplotter-pico-w", "pico-w")
 
 
 def version_of(project):
-    text = open(os.path.join(PROJECTS, project, "src", "main.cpp"), encoding="utf-8", errors="replace").read()
+    src = os.path.join(PROJECTS, project, "src", "main.cpp")
+    if not os.path.exists(src):  # Arduino sketch (the gyro transmitter)
+        src = os.path.join(PROJECTS, project, "trasmettitore_imu", "trasmettitore_imu.ino")
+    text = open(src, encoding="utf-8", errors="replace").read()
     m = re.search(r'#define\s+(?:FW_VERSION|FIRMWARE_VERSION)\s+"([^"]+)"', text)
     if m:
         return m.group(1)
@@ -80,7 +84,7 @@ def main():
         run([PIO, "run", "-e", env], cwd=pdir)
     uf2 = os.path.join(pdir, ".pio", "build", env, "firmware.uf2")
     shutil.copy(uf2, os.path.join(OUT, bid + ".uf2"))
-    summary.append({"id": bid, "name": "NavPlotter node, Raspberry Pi Pico W", "version": version_of(project), "size": os.path.getsize(uf2)})
+    summary.append({"id": bid, "name": "Navigate node, Raspberry Pi Pico W", "version": version_of(project), "size": os.path.getsize(uf2)})
     print("  %-24s %-8s %7d bytes" % (bid, summary[-1]["version"], os.path.getsize(uf2)), flush=True)
     json.dump(summary, open(os.path.join(OUT, "versions.json"), "w"), indent=1)
 

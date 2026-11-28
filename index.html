@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>NavPlotter installer</title>
+<title>Navigate installer</title>
 <script type="module" src="https://unpkg.com/esp-web-tools@10/dist/web/install-button.js?module"></script>
 <style>
 :root{--bg:#0b1d33;--panel:#12294a;--line:#27456f;--text:#eef3fa;--dim:#9db0c9;--accent:#3da5ff;--warn:#f2c200}
@@ -37,7 +37,7 @@ a{color:var(--accent)}
 <body>
 <div class="wrap">
   <header>
-    <h1>NavPlotter</h1>
+    <h1>Navigate</h1>
     <div class="lang"><button data-l="en">English</button> <button data-l="it">Italiano</button></div>
   </header>
   <p data-i18n="intro"></p>
@@ -91,7 +91,7 @@ a{color:var(--accent)}
 // English is the reference language, Italian the first translation
 const I18N = {
 en: {
-  intro: 'Install the NavPlotter firmware on your board straight from this page: no program to install, no code to compile.',
+  intro: 'Install the Navigate firmware on your board straight from this page: no program to install, no code to compile.',
   needTitle: 'What you need',
   need1: 'A computer with Chrome or Edge. It does not work on iPhone, iPad or Safari.',
   need2: 'A USB cable that carries data (some cables only charge).',
@@ -101,7 +101,7 @@ en: {
   how2: 'Press the Install button of YOUR board, below.',
   how3: 'Choose the serial port in the list the browser shows, then Connect.',
   how4: 'Confirm, and wait about a minute. Do not unplug the board.',
-  howNote: 'If the board is not in the list, the computer may need the driver of its USB chip (CP210x for the Heltec boards, CH340 for the ESP32-32E). If the installation does not start on a T-Deck, hold its trackball pressed while plugging the cable in.',
+  howNote: 'If the board is not in the list, the computer may need the driver of its USB chip (CP210x for the Heltec boards, CH340 for the ESP32-32E; on the ESP32 of the gyro one of the two). If the installation does not start on a T-Deck, hold its trackball pressed while plugging the cable in.',
   boardsTitle: 'Choose your board',
   install: 'Install',
   unsupported: 'This browser cannot install: use Chrome or Edge on a computer.',
@@ -111,10 +111,11 @@ en: {
   b_h2n: 'The same node on the older Heltec WiFi LoRa 32 V2 with a GPS module.',
   b_h3s: 'Beacon for buoys and objects: sleeps and sends its position now and then. Heltec V3 with a GPS module.',
   b_h2s: 'The same beacon on the older Heltec WiFi LoRa 32 V2 with a GPS module.',
-  b_h4m: 'Radio modem and GPS for the NavPlotter Linux node: a Heltec WiFi LoRa 32 V4 (V4.2 or V4.3) with its GPS module, connected by USB to a Raspberry Pi. No WiFi.',
-  b_h2m: 'Radio modem for the NavPlotter Linux node: a Heltec WiFi LoRa 32 V2 connected by USB to a Raspberry Pi. No WiFi, no GPS.',
+  b_h4m: 'Radio modem and GPS for the Navigate Linux node: a Heltec WiFi LoRa 32 V4 (V4.2 or V4.3) with its GPS module, connected by USB to a Raspberry Pi. No WiFi.',
+  b_h2m: 'Radio modem for the Navigate Linux node: a Heltec WiFi LoRa 32 V2 connected by USB to a Raspberry Pi. No WiFi, no GPS.',
   b_32e: 'Plotter with a 2.8" touch screen, GPS module and RFM95W radio.',
-  b_ws: 'A 4" display that shows the data of a NavPlotter node over WiFi. Waveshare ESP32-S3-Touch-LCD-4.',
+  b_ws: 'A 4" display that shows the data of a Navigate node over WiFi. Waveshare ESP32-S3-Touch-LCD-4.',
+  b_gyro: 'Gyro compass: an ESP32 (ESP32-WROOM-32, "ESP32 Dev Module") with a BNO08x sensor (SDA on GPIO21, SCL on GPIO22) sends heading, heel, pitch and rate of turn over ESP-NOW. The T-Deck and the Heltec nodes pick it up by themselves. It creates no WiFi network.',
   picoTitle: 'Raspberry Pi Pico W',
   picoWhat: 'Node for a boat, used from a phone. This board is installed in another way: by copying a file.',
   pico1: 'Hold the white BOOTSEL button pressed while you plug the cable in. A drive called RPI-RP2 appears on the computer.',
@@ -122,14 +123,14 @@ en: {
   pico3: 'Drag the file onto the RPI-RP2 drive. The board restarts by itself.',
   picoGet: 'Download the file for the Pico W',
   afterTitle: 'After the installation',
-  after1: 'The board creates a WiFi network called NavPlotter- followed by its name. The password is navplotter.',
+  after1: 'The board creates a WiFi network called Navigate- followed by its name. The password is navigate. Boards not yet updated to the new name still use NavPlotter- and navplotter. The gyro creates no network: it only needs power.',
   after2: 'Join it with the phone and open http://192.168.4.1',
   after3: 'In Setup give the board its name. The chart tiles go on the SD card, in a folder called tiles.',
   foot1: 'Not for navigation, and not a safety system. The charts are drawn from OpenStreetMap data, which has no depths.',
   foot2: 'Installing replaces the program on the board. You are asked whether to erase its settings too.'
 },
 it: {
-  intro: 'Installa il programma NavPlotter sulla tua scheda direttamente da questa pagina: nessun programma da installare, nessun codice da compilare.',
+  intro: 'Installa il programma Navigate sulla tua scheda direttamente da questa pagina: nessun programma da installare, nessun codice da compilare.',
   needTitle: 'Cosa serve',
   need1: 'Un computer con Chrome o Edge. Non funziona su iPhone, iPad o Safari.',
   need2: 'Un cavo USB che porti i dati (alcuni cavi servono solo a ricaricare).',
@@ -139,7 +140,7 @@ it: {
   how2: 'Premi il tasto Installa della TUA scheda, qui sotto.',
   how3: 'Scegli la porta seriale nell\'elenco che il browser mostra, poi Connetti.',
   how4: 'Conferma e aspetta circa un minuto. Non scollegare la scheda.',
-  howNote: 'Se la scheda non compare nell\'elenco, al computer può servire il driver del suo chip USB (CP210x per le Heltec, CH340 per la ESP32-32E). Se su un T-Deck l\'installazione non parte, tieni premuta la trackball mentre colleghi il cavo.',
+  howNote: 'Se la scheda non compare nell\'elenco, al computer può servire il driver del suo chip USB (CP210x per le Heltec, CH340 per la ESP32-32E; sull\'ESP32 del giroscopio uno dei due). Se su un T-Deck l\'installazione non parte, tieni premuta la trackball mentre colleghi il cavo.',
   boardsTitle: 'Scegli la tua scheda',
   install: 'Installa',
   unsupported: 'Questo browser non può installare: usa Chrome o Edge su un computer.',
@@ -149,10 +150,11 @@ it: {
   b_h2n: 'Lo stesso nodo sulla Heltec WiFi LoRa 32 V2, più vecchia, con modulo GPS.',
   b_h3s: 'Segnalatore per boe e oggetti: dorme e ogni tanto trasmette la sua posizione. Heltec V3 con modulo GPS.',
   b_h2s: 'Lo stesso segnalatore sulla Heltec WiFi LoRa 32 V2, più vecchia, con modulo GPS.',
-  b_h4m: 'Modem radio e GPS per il nodo NavPlotter Linux: una Heltec WiFi LoRa 32 V4 (V4.2 o V4.3) con il suo modulo GPS, collegata via USB a un Raspberry Pi. Niente WiFi.',
-  b_h2m: 'Modem radio per il nodo NavPlotter Linux: una Heltec WiFi LoRa 32 V2 collegata via USB a un Raspberry Pi. Niente WiFi, niente GPS.',
+  b_h4m: 'Modem radio e GPS per il nodo Navigate Linux: una Heltec WiFi LoRa 32 V4 (V4.2 o V4.3) con il suo modulo GPS, collegata via USB a un Raspberry Pi. Niente WiFi.',
+  b_h2m: 'Modem radio per il nodo Navigate Linux: una Heltec WiFi LoRa 32 V2 collegata via USB a un Raspberry Pi. Niente WiFi, niente GPS.',
   b_32e: 'Plotter con schermo touch da 2,8", modulo GPS e radio RFM95W.',
-  b_ws: 'Schermo da 4" che mostra via WiFi i dati di un nodo NavPlotter. Waveshare ESP32-S3-Touch-LCD-4.',
+  b_ws: 'Schermo da 4" che mostra via WiFi i dati di un nodo Navigate. Waveshare ESP32-S3-Touch-LCD-4.',
+  b_gyro: 'Bussola giroscopica: un ESP32 (ESP32-WROOM-32, "ESP32 Dev Module") con sensore BNO08x (SDA su GPIO21, SCL su GPIO22) trasmette via ESP-NOW prua, sbandamento, beccheggio e velocità di accostata. Il T-Deck e i nodi Heltec la ricevono da soli. Non crea nessuna rete WiFi.',
   picoTitle: 'Raspberry Pi Pico W',
   picoWhat: 'Nodo per una barca, da usare con il telefono. Questa scheda si installa in un altro modo: copiando un file.',
   pico1: 'Tieni premuto il tasto bianco BOOTSEL mentre colleghi il cavo. Sul computer compare un disco chiamato RPI-RP2.',
@@ -160,7 +162,7 @@ it: {
   pico3: 'Trascina il file sul disco RPI-RP2. La scheda riparte da sola.',
   picoGet: 'Scarica il file per il Pico W',
   afterTitle: 'Dopo l\'installazione',
-  after1: 'La scheda crea una rete WiFi chiamata NavPlotter- seguita dal suo nome. La password è navplotter.',
+  after1: 'La scheda crea una rete WiFi chiamata Navigate- seguita dal suo nome. La password è navigate. Le schede non ancora aggiornate al nuovo nome usano ancora NavPlotter- e navplotter. Il giroscopio non crea reti: basta alimentarlo.',
   after2: 'Collegati con il telefono e apri http://192.168.4.1',
   after3: 'In Impostazioni dai il nome alla scheda. Le carte vanno sulla scheda SD, in una cartella chiamata tiles.',
   foot1: 'Non per la navigazione, e non è un sistema di sicurezza. Le carte sono disegnate dai dati OpenStreetMap, che non hanno le profondità.',
@@ -175,7 +177,8 @@ const BOARDS = [
   ['heltec-v4-modem', 'Heltec V4 — Raspberry Pi modem', 'b_h4m'],
   ['heltec-v2-modem', 'Heltec V2 — Raspberry Pi modem', 'b_h2m'],
   ['esp32-32e', 'ESP32-32E 2.8"', 'b_32e'],
-  ['waveshare-lcd4', 'Waveshare LCD 4"', 'b_ws']
+  ['waveshare-lcd4', 'Waveshare LCD 4"', 'b_ws'],
+  ['giroscopio-espnow', 'Giroscopio Esp-Now — ESP32 + BNO08x', 'b_gyro']
 ];
 let lang = (navigator.language || 'en').startsWith('it') ? 'it' : 'en', versions = {};
 try { lang = localStorage.getItem('lang') || lang; } catch(e) {}
