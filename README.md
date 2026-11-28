@@ -2,6 +2,8 @@
 
 A web page that installs the Navigate firmware on a board straight from the browser, for people who do not want to deal with repositories and compilers. It uses [ESP Web Tools](https://esphome.github.io/esp-web-tools/): Chrome or Edge on a computer, a USB cable, one button per board.
 
+On line at **https://digitalimpresys.github.io/Navigate-Flasher/** (GitHub Pages, repository [Navigate-Flasher](https://github.com/digitalimpresys/Navigate-Flasher); it used to be called Navplotter-Flasher).
+
 The gyro compass ("Giroscopio Esp-Now": ESP32 + BNO08x sending over ESP-NOW) is built from `giroscopio-bno08x/` in the [Esp-Now](https://github.com/digitalimpresys/Esp-Now) repository, whose workflow also leaves `giroscopio-espnow.bin` in its `firmware` branch.
 
 The Heltec node (V4, V3 and V2) is built from its own repository, [Navigate-heltec-node](https://github.com/digitalimpresys/Navigate-heltec-node) (it used to be the `navplotter-heltec/` folder of Navplotter-tdeck-plus): `tools/build.py` expects it cloned as `navigate-heltec-node/` next to the other projects, and its workflow leaves `heltec-v4-node.bin`, `heltec-v3-node.bin` and `heltec-v2-node.bin` in its `firmware` branch.
