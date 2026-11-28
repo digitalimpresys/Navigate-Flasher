@@ -1,5 +1,5 @@
 {
- "name": "NavPlotter Linux modem, Heltec V2",
+ "name": "Navigate Linux modem, Heltec V2",
  "version": "0.1.0",
  "new_install_prompt_erase": true,
  "builds": [

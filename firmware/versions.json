@@ -31,31 +31,37 @@
  },
  {
   "id": "heltec-v4-modem",
-  "name": "NavPlotter Linux modem, Heltec V4",
+  "name": "Navigate Linux modem, Heltec V4",
   "version": "0.2.0",
   "size": 380096
  },
  {
   "id": "heltec-v2-modem",
-  "name": "NavPlotter Linux modem, Heltec V2",
+  "name": "Navigate Linux modem, Heltec V2",
   "version": "0.1.0",
   "size": 370256
  },
  {
   "id": "esp32-32e",
-  "name": "NavPlotter ESP32-32E",
+  "name": "Navigate ESP32-32E",
   "version": "0.7.0",
   "size": 1132320
  },
  {
   "id": "waveshare-lcd4",
-  "name": "NavPlotter display, Waveshare LCD 4",
+  "name": "Navigate display, Waveshare LCD 4",
   "version": "0.3.0",
   "size": 1195648
  },
  {
+  "id": "giroscopio-espnow",
+  "name": "Navigate Giroscopio Esp-Now",
+  "version": "1.0.0 prua, sbandamento, beccheggio e accostata via ESP-NOW (canale 1)",
+  "size": 833232
+ },
+ {
   "id": "pico-w",
-  "name": "NavPlotter node, Raspberry Pi Pico W",
+  "name": "Navigate node, Raspberry Pi Pico W",
   "version": "0.4.1 + MOB e meteo",
   "size": 1119744
  }
