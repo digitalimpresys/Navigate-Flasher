@@ -1,6 +1,6 @@
 {
  "name": "Navigate node, Heltec V2",
- "version": "0.12.0 Navigate: giroscopio ESP-NOW facoltativo, ancora, stima senza GPS, scatola nera",
+ "version": "0.13.0 Navigate: Heltec V4, giroscopio ESP-NOW facoltativo, ancora, stima senza GPS, scatola nera",
  "new_install_prompt_erase": true,
  "builds": [
   {
