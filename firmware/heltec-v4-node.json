@@ -1,0 +1,16 @@
+{
+ "name": "Navigate node, Heltec V4",
+ "version": "0.13.0 Navigate: Heltec V4, giroscopio ESP-NOW facoltativo, ancora, stima senza GPS, scatola nera",
+ "new_install_prompt_erase": true,
+ "builds": [
+  {
+   "chipFamily": "ESP32-S3",
+   "parts": [
+    {
+     "path": "heltec-v4-node.bin",
+     "offset": 0
+    }
+   ]
+  }
+ ]
+}
