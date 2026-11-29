@@ -19,7 +19,7 @@ BOOT_APP0 = os.path.expanduser("~/.platformio/packages/framework-arduinoespressi
 
 # id, name shown on the page, project folder, PlatformIO environment, chip family, chip name for esptool
 BOARDS = [
-    ("tdeck-plus", "Navigate T-Deck Plus", "plotter-tdeck", "T-Deck", "ESP32-S3", "esp32s3"),
+    ("tdeck-plus", "Navigate T-Deck Plus", "navigate-lilygo-tdeck-plus", "T-Deck", "ESP32-S3", "esp32s3"),
     ("heltec-v4-node", "Navigate node, Heltec V4", "navigate-heltec-node", "heltec_wifi_lora_32_V4", "ESP32-S3", "esp32s3"),
     ("heltec-v3-node", "Navigate node, Heltec V3", "navigate-heltec-node", "heltec_wifi_lora_32_V3", "ESP32-S3", "esp32s3"),
     ("heltec-v2-node", "Navigate node, Heltec V2", "navigate-heltec-node", "heltec_wifi_lora_32_V2", "ESP32", "esp32"),
@@ -31,6 +31,17 @@ BOARDS = [
     ("waveshare-lcd4", "Navigate display, Waveshare LCD 4", "navplotter-waveshare-lcd4", "waveshare-lcd4", "ESP32-S3", "esp32s3"),
     ("giroscopio-espnow", "Navigate Giroscopio Esp-Now", "esp-now/giroscopio-bno08x", "esp32dev", "ESP32", "esp32"),
 ]
+# Folder names used before a repository was renamed: taken when the new folder is not there
+OLD_FOLDERS = {"navigate-lilygo-tdeck-plus": "plotter-tdeck"}
+
+
+def folder(project):
+    top, _, rest = project.partition("/")
+    if not os.path.isdir(os.path.join(PROJECTS, top)) and top in OLD_FOLDERS:
+        top = OLD_FOLDERS[top]
+    return os.path.join(top, rest) if rest else top
+
+
 PICO = ("pico-w", "navplotter-pico-w", "pico-w")
 
 
@@ -59,6 +70,7 @@ def main():
     os.makedirs(OUT, exist_ok=True)
     summary = []
     for bid, name, project, env, family, chip in BOARDS:
+        project = folder(project)
         pdir = os.path.join(PROJECTS, project)
         if build:
             print("building", project, env, flush=True)
