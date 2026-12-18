@@ -24,6 +24,12 @@
   "size": 1150144
  },
  {
+  "id": "esp32-p4-touch10",
+  "name": "Navigate Core Basic, ESP32-P4 10.1\"",
+  "version": "0.6.1 Navigate Core Basic con schermo 10,1\": carta, barche LoRa, allarme, chat, bussola, carteggio, traccia, MOB",
+  "size": 1150528
+ },
+ {
   "id": "heltec-v3-segnalatore",
   "name": "Segnalatore, Heltec V3",
   "version": "0.7.0",

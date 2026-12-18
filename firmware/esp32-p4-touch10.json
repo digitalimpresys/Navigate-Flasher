@@ -1,0 +1,16 @@
+{
+ "name": "Navigate Core Basic, ESP32-P4 + schermo 10,1\"",
+ "version": "0.6.1 Navigate Core Basic con schermo 10,1\": carta, barche LoRa, allarme, chat, bussola, carteggio, traccia, MOB",
+ "new_install_prompt_erase": true,
+ "builds": [
+  {
+   "chipFamily": "ESP32-P4",
+   "parts": [
+    {
+     "path": "esp32-p4-touch10.bin",
+     "offset": 0
+    }
+   ]
+  }
+ ]
+}
