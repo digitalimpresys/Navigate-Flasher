@@ -1,6 +1,6 @@
 {
  "name": "Navigate node, Heltec V3",
- "version": "0.13.0 Navigate: Heltec V4, giroscopio ESP-NOW facoltativo, ancora, stima senza GPS, scatola nera",
+ "version": "0.14.0 Navigate Core Basic: Plancia, carta Nord/Prua/Rotta, carta notturna, schermo intero, pagina Allarmi",
  "new_install_prompt_erase": true,
  "builds": [
   {
