@@ -1,0 +1,16 @@
+{
+ "name": "Navigate Core, scheda 8DI8DO",
+ "version": "0.3.0 ingressi, uscite, NMEA 2000, ricevitore ESP-NOW (giroscopio e Heltec senza fili)",
+ "new_install_prompt_erase": true,
+ "builds": [
+  {
+   "chipFamily": "ESP32-S3",
+   "parts": [
+    {
+     "path": "io-8di8do.bin",
+     "offset": 0
+    }
+   ]
+  }
+ ]
+}

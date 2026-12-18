@@ -48,6 +48,12 @@
   "size": 869888
  },
  {
+  "id": "io-8di8do",
+  "name": "Navigate Core, scheda 8DI8DO",
+  "version": "0.3.0 ingressi, uscite, NMEA 2000, ricevitore ESP-NOW (giroscopio e Heltec senza fili)",
+  "size": 827824
+ },
+ {
   "id": "esp32-32e",
   "name": "Navigate ESP32-32E",
   "version": "0.7.0",
