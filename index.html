@@ -113,6 +113,7 @@ en: {
   b_h3s: 'Beacon for buoys and objects: sleeps and sends its position now and then. Heltec V3 with a GPS module.',
   b_h2s: 'The same beacon on the older Heltec WiFi LoRa 32 V2 with a GPS module.',
   b_h4m: 'Radio modem and GPS for Navigate Core: a Heltec WiFi LoRa 32 V4 (V4.2 or V4.3) with its GPS module, connected by USB to a Raspberry Pi, or wireless over ESP-NOW through the 8DI-8DO board.',
+  b_p4: 'Navigate Core Basic with its own 10.1" touch screen: Waveshare ESP32-P4-Module-DEV-KIT (chip revision v3) with the 10.1-DSI-TOUCH-A screen. Chart from the microSD (tiles folder), boats over LoRa, collision alarm, chat, compass, route, track, MOB. LoRa, GPS and the ESP-NOW compass come from a Heltec V4 with the Raspberry Pi modem firmware, in the USB-A port or on pins GPIO4/GPIO5.',
   b_8di8do: 'Navigate Core base board (Waveshare ESP32-S3-POE-ETH-8DI-8DO) on the network cable: 8 inputs, 8 outputs, NMEA 2000 input, and the on-board ESP-NOW receiver for the gyro and the wireless Heltec. When asked whether to erase the settings, answer No to keep IP address and outputs.',
   b_h2m: 'Radio modem for the Navigate Linux node: a Heltec WiFi LoRa 32 V2 connected by USB to a Raspberry Pi. No WiFi, no GPS.',
   b_32e: 'Plotter with a 2.8" touch screen, GPS module and RFM95W radio.',
@@ -154,6 +155,7 @@ it: {
   b_h3s: 'Segnalatore per boe e oggetti: dorme e ogni tanto trasmette la sua posizione. Heltec V3 con modulo GPS.',
   b_h2s: 'Lo stesso segnalatore sulla Heltec WiFi LoRa 32 V2, più vecchia, con modulo GPS.',
   b_h4m: 'Modem radio e GPS per Navigate Core: una Heltec WiFi LoRa 32 V4 (V4.2 o V4.3) con il suo modulo GPS, collegata via USB a un Raspberry Pi, oppure senza fili in ESP-NOW tramite la scheda 8DI-8DO.',
+  b_p4: 'Navigate Core Basic con il suo schermo touch da 10,1": Waveshare ESP32-P4-Module-DEV-KIT (chip revisione v3) con lo schermo 10.1-DSI-TOUCH-A. Carta dalla microSD (cartella tiles), barche LoRa, allarme collisione, chat, bussola, carteggio, traccia, MOB. LoRa, GPS e bussola ESP-NOW arrivano da una Heltec V4 con il firmware modem del Raspberry Pi, nella porta USB-A o sui pin GPIO4/GPIO5.',
   b_8di8do: 'Scheda base di Navigate Core (Waveshare ESP32-S3-POE-ETH-8DI-8DO) sul cavo di rete: 8 ingressi, 8 uscite, ingresso NMEA 2000 e ricevitore ESP-NOW di bordo per il giroscopio e la Heltec senza fili. Alla domanda se cancellare le impostazioni rispondi No, così restano indirizzo IP e uscite.',
   b_h2m: 'Modem radio per il nodo Navigate Linux: una Heltec WiFi LoRa 32 V2 collegata via USB a un Raspberry Pi. Niente WiFi, niente GPS.',
   b_32e: 'Plotter con schermo touch da 2,8", modulo GPS e radio RFM95W.',
@@ -174,6 +176,7 @@ it: {
 }};
 const BOARDS = [
   ['tdeck-plus', 'LilyGO T-Deck Plus', 'b_tdeck'],
+  ['esp32-p4-touch10', 'Waveshare ESP32-P4 + schermo 10,1" — Navigate Core Basic', 'b_p4'],
   ['heltec-v4-node', 'Heltec V4 — node', 'b_h4n'],
   ['heltec-v3-node', 'Heltec V3 — node', 'b_h3n'],
   ['heltec-v3-segnalatore', 'Heltec V3 — Segnalatore', 'b_h3s'],
