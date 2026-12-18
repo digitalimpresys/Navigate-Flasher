@@ -1,6 +1,6 @@
 {
- "name": "Navigate Linux modem, Heltec V4",
- "version": "0.2.0",
+ "name": "Navigate Core modem, Heltec V4",
+ "version": "0.4.0 Navigate Core: anche senza fili, in ESP-NOW tramite la 8DI8DO",
  "new_install_prompt_erase": true,
  "builds": [
   {

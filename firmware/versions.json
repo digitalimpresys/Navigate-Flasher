@@ -37,15 +37,15 @@
  },
  {
   "id": "heltec-v4-modem",
-  "name": "Navigate Linux modem, Heltec V4",
-  "version": "0.2.0",
-  "size": 380096
+  "name": "Navigate Core modem, Heltec V4",
+  "version": "0.4.0 Navigate Core: anche senza fili, in ESP-NOW tramite la 8DI8DO",
+  "size": 828896
  },
  {
   "id": "heltec-v2-modem",
-  "name": "Navigate Linux modem, Heltec V2",
-  "version": "0.1.0",
-  "size": 370256
+  "name": "Navigate Core modem, Heltec V2",
+  "version": "0.4.0 Navigate Core: anche senza fili, in ESP-NOW tramite la 8DI8DO",
+  "size": 869888
  },
  {
   "id": "esp32-32e",
