@@ -1,6 +1,6 @@
 {
  "name": "Navigate node, Heltec V3",
- "version": "0.14.0 Navigate Core Basic: Plancia, carta Nord/Prua/Rotta, carta notturna, schermo intero, pagina Allarmi",
+ "version": "0.15.0 Navigate Core Basic: strumenti NMEA 2000 e navi AIS dal ponte ESP-NOW, allarme di collisione anche per l'AIS",
  "new_install_prompt_erase": true,
  "builds": [
   {

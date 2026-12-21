@@ -1,0 +1,16 @@
+{
+ "name": "Navigate Ponte NMEA 2000",
+ "version": "0.2.0 strumenti NMEA 2000, navi AIS e prua come bussola via ESP-NOW (canale 1), in solo ascolto",
+ "new_install_prompt_erase": true,
+ "builds": [
+  {
+   "chipFamily": "ESP32",
+   "parts": [
+    {
+     "path": "ponte-n2k-espnow.bin",
+     "offset": 0
+    }
+   ]
+  }
+ ]
+}

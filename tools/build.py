@@ -30,6 +30,7 @@ BOARDS = [
     ("esp32-32e", "Navigate ESP32-32E", "navplotter-esp32-32e", "esp32-32e", "ESP32", "esp32"),
     ("waveshare-lcd4", "Navigate display, Waveshare LCD 4", "navplotter-waveshare-lcd4", "waveshare-lcd4", "ESP32-S3", "esp32s3"),
     ("giroscopio-espnow", "Navigate Giroscopio Esp-Now", "esp-now/giroscopio-bno08x", "esp32dev", "ESP32", "esp32"),
+    ("ponte-n2k-espnow", "Navigate Ponte NMEA 2000", "esp-now/ponte-nmea2000", "esp32dev", "ESP32", "esp32"),
 ]
 # Folder names used before a repository was renamed: taken when the new folder is not there
 OLD_FOLDERS = {"navigate-lilygo-tdeck-plus": "plotter-tdeck"}
@@ -47,8 +48,10 @@ PICO = ("pico-w", "navplotter-pico-w", "pico-w")
 
 def version_of(project):
     src = os.path.join(PROJECTS, project, "src", "main.cpp")
-    if not os.path.exists(src):  # Arduino sketch (the gyro transmitter)
-        src = os.path.join(PROJECTS, project, "trasmettitore_imu", "trasmettitore_imu.ino")
+    if not os.path.exists(src):  # Arduino sketch (the ESP-NOW devices): the .ino in the project's subfolder
+        import glob
+        found = glob.glob(os.path.join(PROJECTS, project, "*", "*.ino"))
+        src = found[0] if found else os.path.join(PROJECTS, project, "trasmettitore_imu", "trasmettitore_imu.ino")
     text = open(src, encoding="utf-8", errors="replace").read()
     m = re.search(r'#define\s+(?:FW_VERSION|FIRMWARE_VERSION)\s+"([^"]+)"', text)
     if m:
