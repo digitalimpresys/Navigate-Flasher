@@ -26,8 +26,8 @@
  {
   "id": "esp32-p4-touch10",
   "name": "Navigate Core Basic, ESP32-P4 10.1\"",
-  "version": "0.9.2 Navigate Core Basic con schermo 10,1\": carta, barche LoRa e AIS, radar, allarme, chat, bussola, waypoint e rotte, traccia, MOB, WiFi del nodo e di bordo (GPS dal router, AIS), web app",
-  "size": 1613056
+  "version": "0.11.0 Navigate Core Basic con schermo 10,1\": carta, barche LoRa e AIS, radar, allarme, chat, bussola, waypoint e rotte, traccia, MOB, WiFi del nodo e di bordo, web app; allarmi sonori dallo speaker; Heltec anche senza fili in WiFi (modem 0.5.0)",
+  "size": 1682176
  },
  {
   "id": "heltec-v3-segnalatore",
@@ -44,14 +44,14 @@
  {
   "id": "heltec-v4-modem",
   "name": "Navigate Core modem, Heltec V4",
-  "version": "0.4.0 Navigate Core: anche senza fili, in ESP-NOW tramite la 8DI8DO",
-  "size": 828896
+  "version": "0.5.0 Navigate Core: anche senza fili, in ESP-NOW tramite la 8DI8DO o in WiFi verso il P4 (Navigate Core Basic 10,1\")",
+  "size": 844336
  },
  {
   "id": "heltec-v2-modem",
   "name": "Navigate Core modem, Heltec V2",
-  "version": "0.4.0 Navigate Core: anche senza fili, in ESP-NOW tramite la 8DI8DO",
-  "size": 869888
+  "version": "0.5.0 Navigate Core: anche senza fili, in ESP-NOW tramite la 8DI8DO o in WiFi verso il P4 (Navigate Core Basic 10,1\")",
+  "size": 885808
  },
  {
   "id": "io-8di8do",
