@@ -118,6 +118,7 @@ en: {
   b_h2m: 'Radio modem for the Navigate Linux node: a Heltec WiFi LoRa 32 V2 connected by USB to a Raspberry Pi. No WiFi, no GPS.',
   b_32e: 'Plotter with a 2.8" touch screen, GPS module and RFM95W radio.',
   b_ws: 'A 4" display that shows the data of a Navigate node over WiFi. Waveshare ESP32-S3-Touch-LCD-4.',
+  b_n2k: 'NMEA 2000 bridge: an ESP32 (ESP32-WROOM-32) with a SN65HVD230 CAN transceiver (CTX on GPIO5, CRX on GPIO4) connected to the boat\'s NMEA 2000 network. It only listens, never transmits, and sends the Heltec node over ESP-NOW depth, speed through water, wind, temperatures, pressure, battery, AIS ships and the heading as a compass. It creates no WiFi network.',
   b_gyro: 'Gyro compass: an ESP32 (ESP32-WROOM-32, "ESP32 Dev Module") with a BNO08x sensor (SDA on GPIO21, SCL on GPIO22) sends heading, heel, pitch and rate of turn over ESP-NOW. The T-Deck and the Heltec nodes pick it up by themselves. It creates no WiFi network.',
   picoTitle: 'Raspberry Pi Pico W',
   picoWhat: 'Node for a boat, used from a phone. This board is installed in another way: by copying a file.',
@@ -160,6 +161,7 @@ it: {
   b_h2m: 'Modem radio per il nodo Navigate Linux: una Heltec WiFi LoRa 32 V2 collegata via USB a un Raspberry Pi. Niente WiFi, niente GPS.',
   b_32e: 'Plotter con schermo touch da 2,8", modulo GPS e radio RFM95W.',
   b_ws: 'Schermo da 4" che mostra via WiFi i dati di un nodo Navigate. Waveshare ESP32-S3-Touch-LCD-4.',
+  b_n2k: 'Ponte NMEA 2000: un ESP32 (ESP32-WROOM-32) con transceiver CAN SN65HVD230 (CTX su GPIO5, CRX su GPIO4) collegato alla rete NMEA 2000 della barca. Ascolta soltanto, non trasmette nulla, e manda al nodo Heltec via ESP-NOW profondità, velocità sull\'acqua, vento, temperature, pressione, batteria, navi AIS e la prua come bussola. Non crea nessuna rete WiFi.',
   b_gyro: 'Bussola giroscopica: un ESP32 (ESP32-WROOM-32, "ESP32 Dev Module") con sensore BNO08x (SDA su GPIO21, SCL su GPIO22) trasmette via ESP-NOW prua, sbandamento, beccheggio e velocità di accostata. Il T-Deck e i nodi Heltec la ricevono da soli. Non crea nessuna rete WiFi.',
   picoTitle: 'Raspberry Pi Pico W',
   picoWhat: 'Nodo per una barca, da usare con il telefono. Questa scheda si installa in un altro modo: copiando un file.',
@@ -187,7 +189,8 @@ const BOARDS = [
   ['io-8di8do', 'Waveshare 8DI-8DO — Navigate Core', 'b_8di8do'],
   ['esp32-32e', 'ESP32-32E 2.8"', 'b_32e'],
   ['waveshare-lcd4', 'Waveshare LCD 4"', 'b_ws'],
-  ['giroscopio-espnow', 'Giroscopio Esp-Now — ESP32 + BNO08x', 'b_gyro']
+  ['giroscopio-espnow', 'Giroscopio Esp-Now — ESP32 + BNO08x', 'b_gyro'],
+  ['ponte-n2k-espnow', 'Ponte NMEA 2000 — ESP32 + CAN', 'b_n2k']
 ];
 let lang = (navigator.language || 'en').startsWith('it') ? 'it' : 'en', versions = {};
 try { lang = localStorage.getItem('lang') || lang; } catch(e) {}

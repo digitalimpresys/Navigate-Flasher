@@ -6,6 +6,8 @@ On line at **https://digitalimpresys.github.io/Navigate-Flasher/** (GitHub Pages
 
 The gyro compass ("Giroscopio Esp-Now": ESP32 + BNO08x sending over ESP-NOW) is built from `giroscopio-bno08x/` in the [Esp-Now](https://github.com/digitalimpresys/Esp-Now) repository, whose workflow also leaves `giroscopio-espnow.bin` in its `firmware` branch.
 
+The NMEA 2000 bridge ("Ponte NMEA 2000": ESP32 + SN65HVD230 CAN transceiver, listen only, sending instruments, AIS ships and the heading over ESP-NOW) is built from `ponte-nmea2000/` in the same repository; its workflow leaves `ponte-n2k-espnow.bin` in the `firmware` branch.
+
 The Heltec node (V4, V3 and V2) is built from its own repository, [Navigate-heltec-node](https://github.com/digitalimpresys/Navigate-heltec-node) (it used to be the `navplotter-heltec/` folder of the T-Deck repository, now [Navigate-lilygo-tdeck-plus](https://github.com/digitalimpresys/Navigate-lilygo-tdeck-plus)): `tools/build.py` expects it cloned as `navigate-heltec-node/` next to the other projects, and its workflow leaves `heltec-v4-node.bin`, `heltec-v3-node.bin` and `heltec-v2-node.bin` in its `firmware` branch.
 
 The T-Deck Plus firmware comes from [Navigate-lilygo-tdeck-plus](https://github.com/digitalimpresys/Navigate-lilygo-tdeck-plus) (once Navplotter-tdeck-plus): `tools/build.py` expects it cloned as `navigate-lilygo-tdeck-plus/` next to this folder, and still accepts the old folder name `plotter-tdeck/`.
