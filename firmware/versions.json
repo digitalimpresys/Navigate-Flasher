@@ -8,20 +8,20 @@
  {
   "id": "heltec-v4-node",
   "name": "Navigate node, Heltec V4",
-  "version": "0.15.0 Navigate Core Basic: strumenti NMEA 2000 e navi AIS dal ponte ESP-NOW, allarme di collisione anche per l'AIS",
-  "size": 1165840
+  "version": "0.15.1 Navigate Core Basic: strumenti NMEA 2000 e navi AIS dal ponte ESP-NOW, allarme di collisione anche per l'AIS",
+  "size": 1165856
  },
  {
   "id": "heltec-v3-node",
   "name": "Navigate node, Heltec V3",
-  "version": "0.15.0 Navigate Core Basic: strumenti NMEA 2000 e navi AIS dal ponte ESP-NOW, allarme di collisione anche per l'AIS",
+  "version": "0.15.1 Navigate Core Basic: strumenti NMEA 2000 e navi AIS dal ponte ESP-NOW, allarme di collisione anche per l'AIS",
   "size": 1161872
  },
  {
   "id": "heltec-v2-node",
   "name": "Navigate node, Heltec V2",
-  "version": "0.15.0 Navigate Core Basic: strumenti NMEA 2000 e navi AIS dal ponte ESP-NOW, allarme di collisione anche per l'AIS",
-  "size": 1157536
+  "version": "0.15.1 Navigate Core Basic: strumenti NMEA 2000 e navi AIS dal ponte ESP-NOW, allarme di collisione anche per l'AIS",
+  "size": 1157552
  },
  {
   "id": "esp32-p4-touch10",
@@ -80,8 +80,8 @@
  {
   "id": "ponte-n2k-espnow",
   "name": "Navigate Ponte NMEA 2000",
-  "version": "0.2.0 strumenti NMEA 2000, navi AIS e prua come bussola via ESP-NOW (canale 1), in solo ascolto",
-  "size": 848944
+  "version": "0.3.1 strumenti NMEA 2000, navi AIS e prua come bussola via ESP-NOW (canale 1), in solo ascolto",
+  "size": 848960
  },
  {
   "id": "pico-w",
