@@ -6,7 +6,7 @@ const PORTALE = {
   // App su Google Play: con online a false i collegamenti spariscono (per esempio se l'app viene ritirata).
   play: {url: 'https://play.google.com/store/apps/details?id=com.navigatecorejunior.app', online: true},
   // Contatti pubblici: finché sono vuoti la pagina dice che arriveranno.
-  contatti: {email: '', telefono: '', indirizzo: ''}
+  contatti: {email: 'tecnoproget.italia@gmail.com', telefono: '+39 373 514 2081', indirizzo: ''}
 };
 {
   const root = document.documentElement;
