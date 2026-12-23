@@ -1,8 +1,10 @@
 'use strict';
-// Le due cose da cambiare quando il portale passa sul server definitivo.
+// Le cose da cambiare quando il portale passa sul server definitivo.
 const PORTALE = {
   // Demo di Navigate Core. Con dominio e https: 'https://demo.<dominio>/'
   demo: 'http://80.211.90.24:8080/',
+  // App su Google Play: con online a false i collegamenti spariscono (per esempio se l'app viene ritirata).
+  play: {url: 'https://play.google.com/store/apps/details?id=com.navigatecorejunior.app', online: true},
   // Contatti pubblici: finché sono vuoti la pagina dice che arriveranno.
   contatti: {email: '', telefono: '', indirizzo: ''}
 };
@@ -21,6 +23,8 @@ const PORTALE = {
   }));
 
   document.querySelectorAll('a[data-demo]').forEach(a => { a.href = PORTALE.demo; });
+
+  document.querySelectorAll('a[data-play]').forEach(a => { a.href = PORTALE.play.url; a.hidden = !PORTALE.play.online; });
 
   const box = document.getElementById('dati-contatto'), c = PORTALE.contatti;
   if (box && (c.email || c.telefono || c.indirizzo)) {

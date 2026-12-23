@@ -22,7 +22,7 @@ The Raspberry Pi Pico W is not an ESP board: the page offers its `.uf2` file, to
 - `navigate-core/index.html`: Navigate Core, with the link to the demo.
 - `privacy/index.html`: contacts and privacy of the site. `privacy/navigate-core-junior.html` is the app's privacy policy: its address is given to Google Play, so do not move it.
 - `flasher/index.html`: the installer for every board (it used to be the home page).
-- `assets/portale.js`: address of the demo and public contacts, at the top of the file. `assets/portale.css`: shared style. `assets/img/`: screenshots.
+- `assets/portale.js`: address of the demo, Google Play link (`online: false` hides it) and public contacts, at the top of the file. `assets/portale.css`: shared style. `assets/img/`: screenshots.
 - `assets/esp-web-tools/`: ESP Web Tools 10.5.2 (Apache-2.0), copied from `dist/web` of the npm package.
 - `junior/index.html`: the page for Navigate Core Junior (T-Deck Plus, Heltec V3, V4 and V2, compass, NMEA 2000 bridge), with parts and wiring drawings, in Italian and English. It installs the same images from `firmware/`. The drawings come from the `wires` table in the page: when a pin changes in a firmware, change it there too.
 - `firmware/<board>.bin`: one image per board, with boot loader, partition table and application merged, written at address 0.

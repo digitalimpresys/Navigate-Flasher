@@ -89,7 +89,7 @@ footer a{color:#9fd4ff}
   <div class="txt"><div class="in">
     <h1 data-t="h1"></h1>
     <p data-t="lead"></p>
-    <div class="cta"><a class="btn" href="#scheda" data-t="cta1"></a><a class="btn alt" href="#opzionali" data-t="cta2"></a></div>
+    <div class="cta"><a class="btn" href="#scheda" data-t="cta1"></a><a class="btn alt" href="#opzionali" data-t="cta2"></a><a class="btn alt" data-play hidden href="https://play.google.com/store/apps/details?id=com.navigatecorejunior.app" data-t="cta3"></a></div>
   </div></div>
   <svg id="sea" viewBox="0 0 1200 380" preserveAspectRatio="xMidYMax slice" role="img"></svg>
 </header>
@@ -135,7 +135,7 @@ const T = {
 it: {
   h1: 'Le barche si vedono e si scrivono, senza internet',
   lead: 'Una piccola radio LoRa a bordo scambia posizione e messaggi con le altre barche e avvisa se una rotta porta all\'abbordo. Tutto gratuito: app, firmware e schemi, nessun abbonamento.',
-  cta1: 'Scegli la scheda', cta2: 'Bussola e NMEA 2000',
+  cta1: 'Scegli la scheda', cta2: 'Bussola e NMEA 2000', cta3: 'App su Google Play',
   sea: 'Due barche a vela si scambiano posizione e messaggi via radio',
   m1: 'Entro in porto alle 18', m2: 'Ricevuto, a dopo!',
   pickT: 'Quale scheda usare', pickP: 'Tutte parlano tra loro via radio: ogni barca può avere una scheda diversa. In Europa compra sempre la versione a 868 MHz.',
@@ -149,7 +149,7 @@ it: {
   soon: 'Il firmware per un ESP32 generico con modulo radio LoRa separato non esiste ancora. Quando sarà pronto e provato, qui troverai componenti, schema e tasto di installazione.',
   soon2: 'Un ESP32 serve già oggi per gli opzionali: bussola e ponte NMEA 2000.',
   appT: 'Collega il telefono',
-  appS: ['Accendi la scheda, con l\'antenna LoRa montata.', 'Sul telefono scegli la rete WiFi <b>Navigate-</b> seguita dal nome della scheda. La password iniziale è <b>navigate</b>.', 'Apri l\'app Navigate Core Junior. L\'app Android arriverà su Google Play: nel frattempo apri <b>http://192.168.4.1</b> nel browser.', 'Nelle impostazioni dai un nome alla barca e cambia la password.'],
+  appS: ['Accendi la scheda, con l\'antenna LoRa montata.', 'Sul telefono scegli la rete WiFi <b>Navigate-</b> seguita dal nome della scheda. La password iniziale è <b>navigate</b>.', PORTALE.play.online ? `Apri l'app <a href="${PORTALE.play.url}">Navigate Core Junior</a>, che avrai già scaricato da Google Play. Senza app, apri <b>http://192.168.4.1</b> nel browser.` : 'Apri l\'app Navigate Core Junior. L\'app Android arriverà su Google Play: nel frattempo apri <b>http://192.168.4.1</b> nel browser.', 'Nelle impostazioni dai un nome alla barca e cambia la password.'],
   cardT: 'Metti le carte sulla SD',
   cardS: ['Usa una micro SD da almeno 4 GB, formattata <b>FAT32</b>.', 'Scarica le <a href="https://github.com/digitalimpresys/Navigate-carte/releases/tag/carte-adriatico">carte dell\'Adriatico</a> (circa 1,8 GB) e scompattale nella radice della scheda: deve comparire la cartella <b>tiles</b>.', 'Inserisci la SD a scheda spenta. Sulle Heltec scegli poi la SD come fonte delle carte.', 'Senza SD le carte arrivano da internet, con i dati del telefono.'],
   optT: 'Opzionali senza fili', optP: 'Ognuno è un ESP32 a parte che trasmette alla scheda principale in ESP-NOW. Non c\'è nulla da abbinare: basta alimentarlo. La scheda principale li sente quando usa la propria rete WiFi, non quando è collegata al WiFi di bordo.',
@@ -160,7 +160,7 @@ it: {
 en: {
   h1: 'Boats see and message each other, without internet',
   lead: 'A small LoRa radio on board shares position and messages with other boats and warns you when a course leads to a collision. All free: app, firmware and drawings, no subscription.',
-  cta1: 'Choose the board', cta2: 'Compass and NMEA 2000',
+  cta1: 'Choose the board', cta2: 'Compass and NMEA 2000', cta3: 'App on Google Play',
   sea: 'Two sailing boats exchange position and messages by radio',
   m1: 'In port at 18:00', m2: 'Got it, see you!',
   pickT: 'Which board to use', pickP: 'They all talk to each other by radio: every boat can have a different one. In Europe always buy the 868 MHz version.',
@@ -174,7 +174,7 @@ en: {
   soon: 'There is no firmware yet for a generic ESP32 with a separate LoRa radio module. When it is ready and tested, parts, drawing and install button will be here.',
   soon2: 'An ESP32 is already used for the add-ons: compass and NMEA 2000 bridge.',
   appT: 'Connect the phone',
-  appS: ['Switch the board on, with the LoRa antenna fitted.', 'On the phone choose the WiFi network <b>Navigate-</b> followed by the board\'s name. The first password is <b>navigate</b>.', 'Open the Navigate Core Junior app. The Android app is coming to Google Play: until then open <b>http://192.168.4.1</b> in the browser.', 'In the settings name your boat and change the password.'],
+  appS: ['Switch the board on, with the LoRa antenna fitted.', 'On the phone choose the WiFi network <b>Navigate-</b> followed by the board\'s name. The first password is <b>navigate</b>.', PORTALE.play.online ? `Open the <a href="${PORTALE.play.url}">Navigate Core Junior</a> app, downloaded beforehand from Google Play. Without the app, open <b>http://192.168.4.1</b> in the browser.` : 'Open the Navigate Core Junior app. The Android app is coming to Google Play: until then open <b>http://192.168.4.1</b> in the browser.', 'In the settings name your boat and change the password.'],
   cardT: 'Put the charts on the SD card',
   cardS: ['Use a micro SD of at least 4 GB, formatted <b>FAT32</b>.', 'Download the <a href="https://github.com/digitalimpresys/Navigate-carte/releases/tag/carte-adriatico">Adriatic charts</a> (about 1.8 GB) and unzip them in the root of the card: a folder called <b>tiles</b> must appear.', 'Insert the card with the board off. On the Heltec boards then choose the SD card as chart source.', 'Without a card the charts come from the internet, on the phone\'s data.'],
   optT: 'Wireless add-ons', optP: 'Each is a separate ESP32 that transmits to the main board over ESP-NOW. There is nothing to pair: just power it. The main board hears them while it uses its own WiFi network, not while it is joined to the boat WiFi.',
