@@ -17,6 +17,7 @@ The Raspberry Pi Pico W is not an ESP board: the page offers its `.uf2` file, to
 ## Files
 
 - `index.html`: the page, in English and Italian.
+- `junior/index.html`: the page for Navigate Core Junior (T-Deck Plus, Heltec V3, V4 and V2, compass, NMEA 2000 bridge), with parts and wiring drawings, in Italian and English. It installs the same images from `firmware/`. The drawings come from the `wires` table in the page: when a pin changes in a firmware, change it there too.
 - `firmware/<board>.bin`: one image per board, with boot loader, partition table and application merged, written at address 0.
 - `firmware/<board>.json`: the manifest ESP Web Tools reads.
 - `firmware/versions.json`: the versions shown on the page.

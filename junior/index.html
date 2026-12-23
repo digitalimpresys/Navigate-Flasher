@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Navigate Core Junior</title>
+<meta name="description" content="Posizione, chat e allarme di abbordo tra barche via radio LoRa. Gratuito: scegli la scheda, collega i componenti, installa il firmware dal browser.">
+<link rel="icon" href="icona.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icona-192.png">
+<script type="module" src="https://unpkg.com/esp-web-tools@10/dist/web/install-button.js?module"></script>
+<style>
+:root{color-scheme:light;--ink:#0c2236;--dim:#4a6076;--sky:#8fc3ea;--sea:#1d5f92;--deep:#0b2a45;--blue:#0a6fd6;--line:#cfdbe6;--sun:#ffc928;--red:#d9142b}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.55 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;overflow-x:clip}
+.band{padding:clamp(32px,5vw,64px) max(5vw,16px)}
+.in{max-width:1120px;margin:0 auto}
+h1{font-size:clamp(34px,5.4vw,54px);line-height:1.05;margin:0 0 16px;letter-spacing:-.02em}
+h2{font-size:clamp(26px,3.4vw,36px);line-height:1.12;margin:0 0 12px;letter-spacing:-.01em}
+h3{font-size:20px;line-height:1.25;margin:0 0 8px}
+p{margin:0 0 12px;max-width:68ch}
+a{color:var(--blue)}
+.dim{color:var(--dim)}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+/* first screen */
+.hero{background:linear-gradient(#6fb0e2,#cbe5f6 78%);padding:0;position:relative}
+.top{display:flex;align-items:center;gap:12px;padding:14px max(5vw,16px);font-weight:700}
+.top img{width:40px;height:40px}
+.lang{margin-left:auto;display:flex;gap:4px;flex:none}
+.lang button{flex:none;font:inherit;font-size:15px;font-weight:600;min-height:44px;padding:0 10px;border:0;border-radius:10px;background:none;color:var(--ink);cursor:pointer}
+.lang button[aria-pressed=true]{background:#fff}
+.hero .txt{padding:clamp(20px,4vw,48px) max(5vw,16px) 0}
+.hero .txt p{font-size:19px;max-width:56ch}
+.hero svg{display:block;width:100%;height:clamp(250px,32vw,640px)}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+.btn,esp-web-install-button button{font:inherit;font-weight:700;display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border:0;border-radius:12px;background:var(--blue);color:#fff;text-decoration:none;cursor:pointer}
+.btn.alt{background:#fff;color:var(--ink)}
+/* choose */
+.pick{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin:20px 0 0}
+.pick button{font:inherit;text-align:left;color:inherit;background:#fff;border:2px solid var(--line);border-radius:14px;padding:16px;cursor:pointer;display:flex;flex-direction:column;gap:6px}
+.pick button[aria-pressed=true]{border-color:var(--blue);background:#eaf4ff}
+.pick b{font-size:19px}
+.pick span{font-size:15px;color:var(--dim);line-height:1.4}
+.pick .st{color:var(--ink);font-weight:600;margin-top:auto}
+.st.ok{color:#0b7a4b}.st.no{color:#9a5b00}
+.sel{background:#eef5fb}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.parts{list-style:none;margin:0;padding:0}
+.parts li{padding:12px 0;border-top:1px solid var(--line)}
+.parts b{display:block}
+.parts em{font-style:normal;font-size:14px;color:var(--dim);font-weight:400;margin-left:6px}
+.parts span{font-size:16px;color:var(--dim)}
+.steps{padding-left:22px;margin:0 0 16px}.steps li{margin:6px 0}
+.install{background:var(--deep);color:#fff;border-radius:18px;padding:clamp(20px,3vw,32px);margin-top:36px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,300px);gap:24px;align-items:center}
+.install a{color:#9fd4ff}.install p{margin-bottom:8px}
+.install esp-web-install-button{display:block}
+.install esp-web-install-button button{width:100%;background:var(--sun);color:var(--deep);min-height:56px;font-size:18px}
+.install small{display:block;font-size:14px;margin-top:10px;color:#c8dbeb}
+.nosupport{color:var(--sun);font-weight:600}
+/* wiring drawings */
+.draws{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:20px;margin-top:20px}
+figure{margin:0;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px}
+figure.wide{max-width:760px}
+figcaption{font-weight:700;margin-bottom:8px}
+figcaption small{display:block;font-weight:400;font-size:15px;color:var(--dim);line-height:1.4;margin-top:2px}
+figure svg{display:block;width:100%;height:auto;font:600 13px Inter,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+.warn{background:#fff3c9;border-radius:12px;padding:12px 16px;margin:16px 0;max-width:none}
+.map{max-width:430px}
+.opt{border-top:1px solid var(--line);padding-top:36px;margin-top:36px}
+.opt:first-of-type{border:0;padding-top:12px;margin-top:0}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:16px}
+th,td{text-align:left;padding:10px 12px 10px 0;border-bottom:1px solid var(--line);vertical-align:top}
+footer{background:var(--deep);color:#d5e4f1;font-size:15px}
+footer a{color:#9fd4ff}
+@media(max-width:760px){.two,.install{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){table{font-size:14px}th,td{padding-right:6px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="top"><img src="icona.svg" alt=""><span>Navigate Core Junior</span>
+    <div class="lang"><button type="button" data-l="it">Italiano</button><button type="button" data-l="en">English</button></div></div>
+  <div class="txt"><div class="in">
+    <h1 data-t="h1"></h1>
+    <p data-t="lead"></p>
+    <div class="cta"><a class="btn" href="#scheda" data-t="cta1"></a><a class="btn alt" href="#opzionali" data-t="cta2"></a></div>
+  </div></div>
+  <svg id="sea" viewBox="0 0 1200 380" preserveAspectRatio="xMidYMax slice" role="img"></svg>
+</header>
+
+<main>
+<section class="band" id="scheda"><div class="in">
+  <h2 data-t="pickT"></h2>
+  <p data-t="pickP"></p>
+  <div class="pick" id="pick"></div>
+</div></section>
+
+<section class="band sel"><div class="in" id="board" aria-live="polite"></div></section>
+
+<section class="band" id="app"><div class="in two">
+  <div><h2 data-t="appT"></h2><ol class="steps" id="appSteps"></ol></div>
+  <div><h2 data-t="cardT"></h2><ol class="steps" id="cardSteps"></ol></div>
+</div></section>
+
+<section class="band sel" id="opzionali"><div class="in">
+  <h2 data-t="optT"></h2>
+  <p data-t="optP"></p>
+  <div id="opts"></div>
+</div></section>
+</main>
+
+<footer class="band"><div class="in"><p data-t="foot1"></p><p data-t="foot2"></p><p id="links"></p></div></footer>
+
+<script>
+'use strict';
+{
+const T = {
+it: {
+  h1: 'Le barche si vedono e si scrivono, senza internet',
+  lead: 'Una piccola radio LoRa a bordo scambia posizione e messaggi con le altre barche e avvisa se una rotta porta all\'abbordo. Tutto gratuito: app, firmware e schemi, nessun abbonamento.',
+  cta1: 'Scegli la scheda', cta2: 'Bussola e NMEA 2000',
+  sea: 'Due barche a vela si scambiano posizione e messaggi via radio',
+  m1: 'Entro in porto alle 18', m2: 'Ricevuto, a dopo!',
+  pickT: 'Quale scheda usare', pickP: 'Tutte parlano tra loro via radio: ogni barca può avere una scheda diversa. In Europa compra sempre la versione a 868 MHz.',
+  parts: 'Componenti', opt: 'facoltativo', wire: 'Schemi di connessione',
+  map: 'Dove sono i pin', mapS: 'I colori sono gli stessi degli schemi. Fa fede il numero stampato accanto a ogni pin.',
+  wireP: 'Collega con la scheda spenta. 3V3 e GND sono in comune: più moduli possono partire dallo stesso pin.',
+  inst: 'Installa il firmware', install: 'Installa', version: 'Versione',
+  unsup: 'Questo browser non può installare: usa Chrome o Edge su un computer.',
+  bin: 'Scarica il file .bin', src: 'Codice sorgente', binNote: 'Per esptool: indirizzo 0x0.',
+  s1: 'Collega la scheda al computer con un cavo USB che porti i dati.', s2: 'Premi Installa, scegli la porta seriale e conferma.', s3: 'Aspetta circa un minuto senza scollegare. Alla prima installazione accetta la cancellazione, negli aggiornamenti rifiutala per tenere le impostazioni.',
+  soon: 'Il firmware per un ESP32 generico con modulo radio LoRa separato non esiste ancora. Quando sarà pronto e provato, qui troverai componenti, schema e tasto di installazione.',
+  soon2: 'Un ESP32 serve già oggi per gli opzionali: bussola e ponte NMEA 2000.',
+  appT: 'Collega il telefono',
+  appS: ['Accendi la scheda, con l\'antenna LoRa montata.', 'Sul telefono scegli la rete WiFi <b>Navigate-</b> seguita dal nome della scheda. La password iniziale è <b>navigate</b>.', 'Apri l\'app Navigate Core Junior. L\'app Android arriverà su Google Play: nel frattempo apri <b>http://192.168.4.1</b> nel browser.', 'Nelle impostazioni dai un nome alla barca e cambia la password.'],
+  cardT: 'Metti le carte sulla SD',
+  cardS: ['Usa una micro SD da almeno 4 GB, formattata <b>FAT32</b>.', 'Scarica le <a href="https://github.com/digitalimpresys/Navigate-carte/releases/tag/carte-adriatico">carte dell\'Adriatico</a> (circa 1,8 GB) e scompattale nella radice della scheda: deve comparire la cartella <b>tiles</b>.', 'Inserisci la SD a scheda spenta. Sulle Heltec scegli poi la SD come fonte delle carte.', 'Senza SD le carte arrivano da internet, con i dati del telefono.'],
+  optT: 'Opzionali senza fili', optP: 'Ognuno è un ESP32 a parte che trasmette alla scheda principale in ESP-NOW. Non c\'è nulla da abbinare: basta alimentarlo. La scheda principale li sente quando usa la propria rete WiFi, non quando è collegata al WiFi di bordo.',
+  foot1: 'Non è un sistema di sicurezza e non sostituisce vedetta, VHF, AIS e carte ufficiali. Vedi solo le barche che usano questo sistema, accese e in portata. Le carte vengono da OpenStreetMap e non hanno le profondità.',
+  foot2: 'Non accendere mai una scheda LoRa senza antenna: la radio può danneggiarsi.',
+  all: 'Tutti i firmware Navigate'
+},
+en: {
+  h1: 'Boats see and message each other, without internet',
+  lead: 'A small LoRa radio on board shares position and messages with other boats and warns you when a course leads to a collision. All free: app, firmware and drawings, no subscription.',
+  cta1: 'Choose the board', cta2: 'Compass and NMEA 2000',
+  sea: 'Two sailing boats exchange position and messages by radio',
+  m1: 'In port at 18:00', m2: 'Got it, see you!',
+  pickT: 'Which board to use', pickP: 'They all talk to each other by radio: every boat can have a different one. In Europe always buy the 868 MHz version.',
+  parts: 'Parts', opt: 'optional', wire: 'Wiring',
+  map: 'Where the pins are', mapS: 'Same colours as the drawings. Go by the number printed next to each pin.',
+  wireP: 'Wire with the board switched off. 3V3 and GND are shared: several modules can start from the same pin.',
+  inst: 'Install the firmware', install: 'Install', version: 'Version',
+  unsup: 'This browser cannot install: use Chrome or Edge on a computer.',
+  bin: 'Download the .bin file', src: 'Source code', binNote: 'For esptool: address 0x0.',
+  s1: 'Plug the board into the computer with a USB cable that carries data.', s2: 'Press Install, choose the serial port and confirm.', s3: 'Wait about a minute without unplugging. On the first installation accept the erase; on updates decline it to keep the settings.',
+  soon: 'There is no firmware yet for a generic ESP32 with a separate LoRa radio module. When it is ready and tested, parts, drawing and install button will be here.',
+  soon2: 'An ESP32 is already used for the add-ons: compass and NMEA 2000 bridge.',
+  appT: 'Connect the phone',
+  appS: ['Switch the board on, with the LoRa antenna fitted.', 'On the phone choose the WiFi network <b>Navigate-</b> followed by the board\'s name. The first password is <b>navigate</b>.', 'Open the Navigate Core Junior app. The Android app is coming to Google Play: until then open <b>http://192.168.4.1</b> in the browser.', 'In the settings name your boat and change the password.'],
+  cardT: 'Put the charts on the SD card',
+  cardS: ['Use a micro SD of at least 4 GB, formatted <b>FAT32</b>.', 'Download the <a href="https://github.com/digitalimpresys/Navigate-carte/releases/tag/carte-adriatico">Adriatic charts</a> (about 1.8 GB) and unzip them in the root of the card: a folder called <b>tiles</b> must appear.', 'Insert the card with the board off. On the Heltec boards then choose the SD card as chart source.', 'Without a card the charts come from the internet, on the phone\'s data.'],
+  optT: 'Wireless add-ons', optP: 'Each is a separate ESP32 that transmits to the main board over ESP-NOW. There is nothing to pair: just power it. The main board hears them while it uses its own WiFi network, not while it is joined to the boat WiFi.',
+  foot1: 'This is not a safety system and does not replace a lookout, VHF, AIS and official charts. You only see boats that use this system, switched on and in range. The charts come from OpenStreetMap and have no depths.',
+  foot2: 'Never power a LoRa board without its antenna: the radio can be damaged.',
+  all: 'All Navigate firmware'
+}};
+// Wire colours: the same thing has the same colour in every drawing
+const C = {v:'#d9142b', g:'#1b1f24', a:'#0a6fd6', b:'#d88a00', c:'#0b8f5a', d:'#8a3fc4', w:'#ffffff'};
+const NODE = 'https://github.com/digitalimpresys/Navigate-heltec-node', ESPNOW = 'https://github.com/digitalimpresys/Esp-Now';
+const L = (it, en) => ({it, en});
+const P = {
+  ant: ['Antenna LoRa 868 MHz', 'LoRa antenna, 868 MHz', 'Di solito è nella confezione. Va montata prima di accendere.', 'Usually in the box. Fit it before switching on.'],
+  usb: ['Cavo USB-C dati', 'USB-C data cable', 'Per installare e per alimentare a bordo da una presa USB.', 'To install, and to power the board from a USB socket on board.'],
+  bat: ['Batteria LiPo 3,7 V', '3.7 V LiPo battery', 'Connettore 1,25 mm a 2 poli. Controlla + e − sulla scheda: molte batterie hanno i fili invertiti.', '2-pin 1.25 mm connector. Check + and − on the board: many batteries are wired the other way round.', 1],
+  sd: ['Modulo micro SD (SPI, 3,3 V) e micro SD', 'Micro SD module (SPI, 3.3 V) and card', 'Per le carte senza internet. Scegli un modulo che lavori a 3,3 V.', 'For charts without internet. Choose a module that works at 3.3 V.', 1],
+  buz: ['Cicalino piezo passivo', 'Passive piezo buzzer', 'Suona l\'allarme di abbordo anche a telefono spento.', 'Sounds the collision alarm even with the phone off.', 1],
+  bno: ['Bussola BNO08x a filo', 'Wired BNO08x compass', 'In alternativa alla bussola senza fili qui sotto. Fili corti.', 'Instead of the wireless compass below. Short wires.', 1]
+};
+const wires = {
+  gps3: {m:'gps', n:L('Modulo GPS','GPS module'), w:[['3V3','VCC','v'],['GND','GND','g'],['47','RX','a'],['48','TX','c']]},
+  sd3: {m:'sd', n:L('Modulo micro SD','Micro SD module'), o:1, w:[['3V3','VCC','v'],['GND','GND','g'],['4','CS','a'],['5','SCK','b'],['6','MOSI','c'],['7','MISO','d']]},
+  sd4: {m:'sd', n:L('Modulo micro SD','Micro SD module'), o:1, w:[['3V3','VCC','v'],['GND','GND','g'],['4','CS','a'],['47','SCK','b'],['6','MOSI','c'],['48','MISO','d']]},
+  buz3: {m:'buz', n:L('Cicalino','Buzzer'), o:1, w:[['2','+','b'],['GND','−','g']]},
+  buz4: {m:'buz', n:L('Cicalino','Buzzer'), o:1, w:[['3','+','b'],['GND','−','g']]},
+  bno3: {m:'chip', n:L('Bussola BNO08x','BNO08x compass'), o:1, w:[['3V3','VIN','v'],['GND','GND','g'],['41','SDA','a'],['42','SCL','b']]},
+  bno4: {m:'chip', n:L('Bussola BNO08x','BNO08x compass'), o:1, w:[['3V3','VIN','v'],['GND','GND','g'],['43','SDA','a'],['44','SCL','b']]},
+  gps2: {m:'gps', n:L('Modulo GPS','GPS module'), w:[['3V3','VCC','v'],['GND','GND','g'],['17','RX','a'],['23','TX','c']]},
+  buz2: {m:'buz', n:L('Cicalino','Buzzer'), o:1, w:[['13','+','b'],['GND','−','g']]},
+  gyro: {m:'chip', b:'ESP32', n:L('Sensore BNO08x','BNO08x sensor'), w:[['3V3','VIN','v'],['GND','GND','g'],['21','SDA','a'],['22','SCL','b']]}
+};
+const J3 = ['GND','3V3','3V3','37','46','45','42','41','40','39','38','1','2','3','4','5','6','7'];
+const J2 = ['GND','5V','Ve','Ve','44','43','RST','0','36','35','34','33','47','48','26','21','20','19'];
+const BOARDS = [
+  {id:'tdeck-plus', n:'LilyGO T-Deck Plus', s:L('Schermo, tastiera, GPS e batteria già dentro. Nessun filo da collegare.','Screen, keyboard, GPS and battery built in. Nothing to wire.'),
+   st:L('Firmware provato','Firmware tested'), ok:1, src:'https://github.com/digitalimpresys/Navigate-lilygo-tdeck-plus',
+   d:L('Funziona anche da solo: carta, barche vicine, chat e allarme sul suo schermo. Il collegamento con l\'app è ancora da provare. Riceve la bussola senza fili, ma non ancora gli strumenti NMEA 2000 e le navi AIS.','Works on its own too: chart, nearby boats, chat and alarm on its screen. The link with the app is still to be tested. It receives the wireless compass, but not yet the NMEA 2000 instruments and AIS ships.'),
+   p:[['T-Deck Plus, 868 MHz','T-Deck Plus, 868 MHz','La versione Plus, con GPS e batteria. Antenna nella confezione: montala prima di accendere.','The Plus version, with GPS and battery. Antenna in the box: fit it before switching on.'],
+      ['Micro SD','Micro SD card','Per carte, waypoint, traccia e impostazioni. Entra nel suo alloggiamento.','For charts, waypoints, track and settings. Goes into its own slot.'], P.usb],
+   k:L('Se l\'installazione non parte, tieni premuta la trackball mentre colleghi il cavo.','If the installation does not start, hold the trackball pressed while plugging the cable in.')},
+  {id:'heltec-v3-node', n:'Heltec V3', s:L('La più collaudata. Il GPS è un modulo esterno, con quattro fili.','The most proven. The GPS is an external module, four wires.'),
+   st:L('Provata su scheda reale','Tested on a real board'), ok:1, src:NODE, b:'Heltec V3', w:['gps3','sd3','buz3','bno3'],
+   d:L('Heltec WiFi LoRa 32 V3. Fa il lavoro a bordo e si usa dal telefono: carta, barche vicine, chat, allarmi, ancora, traccia.','Heltec WiFi LoRa 32 V3. Does the work on board and is used from the phone: chart, nearby boats, chat, alarms, anchor, track.'),
+   p:[['Heltec WiFi LoRa 32 V3, 868 MHz','Heltec WiFi LoRa 32 V3, 868 MHz','Con porta USB-C.','With USB-C port.'],P.ant,
+      ['Modulo GPS seriale a 3,3 V','Serial GPS module, 3.3 V','Per esempio con chip u-blox NEO. La velocità viene riconosciuta da sola.','For example with a u-blox NEO chip. The speed is detected automatically.'],P.usb,P.sd,P.buz,P.bno,P.bat],
+   k:L('Se la porta non compare, installa il driver CP210x.','If the port does not appear, install the CP210x driver.')},
+  {id:'heltec-v4-node', n:'Heltec V4', s:L('La più recente. Il suo GPS si innesta sulla scheda, senza saldare.','The newest. Its GPS plugs into the board, no soldering.'),
+   st:L('Firmware pronto, da provare su scheda reale','Firmware ready, not yet tested on a real board'), src:NODE, b:'Heltec V4', w:['sd4','buz4','bno4'],
+   d:L('Heltec WiFi LoRa 32 V4 (V4.2 o V4.3). Stesse funzioni della V3, ma pin diversi per SD, cicalino e bussola: non usare gli schemi della V3.','Heltec WiFi LoRa 32 V4 (V4.2 or V4.3). Same functions as the V3, but other pins for SD card, buzzer and compass: do not use the V3 drawings.'),
+   p:[['Heltec WiFi LoRa 32 V4, 863–928 MHz','Heltec WiFi LoRa 32 V4, 863–928 MHz','La versione per 868 MHz, revisione V4.2 o V4.3.','The version for 868 MHz, revision V4.2 or V4.3.'],P.ant,
+      ['Modulo GPS Heltec L76K','Heltec L76K GPS module','Si innesta nel connettore GNSS a 8 poli della scheda.','Plugs into the board\'s 8-pin GNSS connector.'],P.usb,P.sd,P.buz,P.bno,P.bat],
+   note:L('<b>GPS:</b> innesta il cavetto del modulo L76K nel connettore GNSS a 8 poli. Non usare i pin 2, 5, 7 e 46 (radio) e 34, 38–42 (GPS).','<b>GPS:</b> plug the L76K module\'s cable into the 8-pin GNSS connector. Do not use pins 2, 5, 7 and 46 (radio) or 34, 38–42 (GPS).'),
+   k:L('Non serve nessun driver. Se l\'installazione non parte, tieni premuto PRG mentre colleghi il cavo.','No driver needed. If the installation does not start, hold PRG pressed while plugging the cable in.')},
+  {id:'heltec-v2-node', n:'Heltec V2', s:L('Con chip ESP32, più vecchia. Ha senso se ne hai già una.','With an ESP32 chip, older. Makes sense if you already have one.'),
+   st:L('Provata in parte','Partly tested'), src:NODE, b:'Heltec V2', w:['gps2','buz2'],
+   d:L('Heltec WiFi LoRa 32 V2. Avvio, radio e WiFi provati su una scheda, il cui display non rispondeva. Senza SD e senza bussola: le carte arrivano da internet.','Heltec WiFi LoRa 32 V2. Start-up, radio and WiFi tested on one board, whose display did not answer. No SD card and no compass: the charts come from the internet.'),
+   p:[['Heltec WiFi LoRa 32 V2, 868 MHz','Heltec WiFi LoRa 32 V2, 868 MHz','Con porta micro USB.','With micro USB port.'],P.ant,
+      ['Modulo GPS seriale a 3,3 V','Serial GPS module, 3.3 V','La velocità viene riconosciuta da sola.','The speed is detected automatically.'],
+      ['Cavo micro USB dati','Micro USB data cable','Per installare e per alimentare.','To install and to power it.'],P.buz],
+   k:L('Se la porta non compare, installa il driver CP210x.','If the port does not appear, install the CP210x driver.')},
+  {id:'esp32', n:L('ESP32 generico','Generic ESP32'), s:L('Con modulo radio LoRa separato, da assemblare.','With a separate LoRa radio module, to assemble.'), st:L('In preparazione','In preparation'), soon:1}
+];
+const OPTS = [
+  {id:'giroscopio-espnow', n:L('Bussola magnetica','Magnetic compass'), src:ESPNOW,
+   d:L('Prua anche da fermi, sbandamento e velocità di accostata. Funziona con T-Deck Plus, Heltec V3 e Heltec V4.','Heading even when still, heel and rate of turn. Works with T-Deck Plus, Heltec V3 and Heltec V4.'),
+   p:[['ESP32-WROOM-32','ESP32-WROOM-32','La comune scheda di sviluppo "ESP32 Dev Module".','The common "ESP32 Dev Module" development board.'],
+      ['Sensore BNO08x (BNO080, BNO085 o BNO086)','BNO08x sensor (BNO080, BNO085 or BNO086)','In modo I2C, indirizzo 0x4A. Se il modulo ha i pin PS0, PS1 e ADR, collegali a GND.','In I2C mode, address 0x4A. If the module has PS0, PS1 and ADR pins, connect them to GND.'],
+      ['Alimentazione USB 5 V','5 V USB supply','Una presa USB di bordo.','A USB socket on board.']],
+   fig:() => wire('gyro'),
+   k:L('Montala in piano, con la freccia X verso prua, lontano da ferro, altoparlanti e cavi di corrente. Qualche giro lento della barca la calibra: 2/3 o 3/3 è buono.','Mount it flat, X arrow towards the bow, away from iron, speakers and power cables. A few slow turns of the boat calibrate it: 2/3 or 3/3 is good.')},
+  {id:'ponte-n2k-espnow', n:L('Ponte NMEA 2000','NMEA 2000 bridge'), src:ESPNOW,
+   d:L('Porta nell\'app profondità, velocità, vento, temperature, batteria e navi AIS della rete di bordo. Ascolta soltanto, non trasmette nulla agli strumenti. Provato al banco con un simulatore, non ancora su una barca. Funziona con le Heltec.','Brings depth, speed, wind, temperatures, battery and AIS ships from the boat network into the app. It only listens and sends nothing to the instruments. Tested on the bench with a simulator, not yet on a boat. Works with the Heltec boards.'),
+   p:[['ESP32-WROOM-32','ESP32-WROOM-32','La comune scheda di sviluppo "ESP32 Dev Module".','The common "ESP32 Dev Module" development board.'],
+      ['Modulo CAN SN65HVD230','SN65HVD230 CAN module','A 3,3 V. Sul modulo i pin possono chiamarsi CTX/CRX o TX/RX.','3.3 V. The pins may be called CTX/CRX or TX/RX.'],
+      ['Cavo di derivazione NMEA 2000 e T','NMEA 2000 drop cable and tee','Da un lato il connettore, dall\'altro i fili liberi.','Connector on one end, bare wires on the other.'],
+      ['Alimentazione USB 5 V','5 V USB supply','Una presa USB di bordo, non il filo rosso della rete.','A USB socket on board, not the red wire of the network.']],
+   fig:() => bridge(),
+   warn:L('<b>Togli la resistenza da 120 Ω</b> dal modulo CAN, se c\'è (spesso è marcata 121): la rete di bordo ha già i suoi terminatori. <b>Isola il filo rosso</b>: porta 12 V e brucerebbe l\'ESP32.','<b>Remove the 120 Ω resistor</b> from the CAN module if there is one (often marked 121): the boat network already has its terminators. <b>Insulate the red wire</b>: it carries 12 V and would burn the ESP32.'),
+   k:L('Se la rete ha già una prua, il ponte la manda anche come bussola: in quel caso non accendere anche la bussola magnetica.','If the network already has a heading, the bridge sends it as a compass too: in that case do not switch on the magnetic compass as well.')}
+];
+
+let lang = (navigator.language || 'it').startsWith('it') ? 'it' : 'en', cur = 'heltec-v3-node', versions = {};
+try { lang = localStorage.getItem('lang') || lang; } catch (e) {}
+if (!T[lang]) lang = 'en';
+const t = k => T[lang][k], tr = o => typeof o === 'string' ? o : o[lang];
+const $ = id => document.getElementById(id);
+
+// ---------- drawings ----------
+const txt = (x, y, s, a, f) => `<text x="${x}" y="${y}" text-anchor="${a || 'start'}" fill="${f || '#0c2236'}">${s}</text>`;
+const pad = (x, y) => `<rect x="${x - 6}" y="${y - 6}" width="12" height="12" rx="2" fill="#e6b84a"/><circle cx="${x}" cy="${y}" r="2.6" fill="#5b4308"/>`;
+const line = (x1, y1, x2, y2, k) => `<path d="M${x1} ${y1}H${x2}" stroke="${k === 'w' ? '#5c7186' : C[k]}" stroke-width="${k === 'w' ? 7 : 5}"/>` + (k === 'w' ? `<path d="M${x1} ${y1}H${x2}" stroke="#fff" stroke-width="4"/>` : '');
+const PCB = {gps:'#1f5fa8', sd:'#1c4f9c', chip:'#6a2a8c', buz:'#33424f', can:'#1b5fb0'};
+function part(m, x, w, h) { // the recognisable piece on the module, centred on its free side
+  const cx = x + w - 34, cy = 34 + h / 2;
+  if (m === 'gps') return `<rect x="${cx - 22}" y="${cy - 22}" width="44" height="44" rx="3" fill="#d9c7a0"/><rect x="${cx - 15}" y="${cy - 15}" width="30" height="30" fill="#eceff1"/><circle cx="${cx}" cy="${cy}" r="3" fill="#8b8f94"/>`;
+  if (m === 'sd') return `<rect x="${cx - 20}" y="${cy - 26}" width="42" height="52" rx="3" fill="#c3ccd4"/><path d="M${cx - 10} ${cy - 14}h26v38h-26z" fill="#20272e"/>`;
+  if (m === 'buz') return `<circle cx="${cx - 6}" cy="${cy}" r="24" fill="#11171c"/><circle cx="${cx - 6}" cy="${cy}" r="5" fill="#4b5a67"/>`;
+  return `<rect x="${cx - 16}" y="${cy - 16}" width="32" height="32" rx="3" fill="#15191d"/><circle cx="${cx - 9}" cy="${cy - 9}" r="2.5" fill="#7b8894"/>`;
+}
+const pcb = (x, w, h, name, col) => txt(x + w / 2, 18, name, 'middle') + `<rect x="${x}" y="28" width="${w}" height="${h}" rx="8" fill="${col}"/>`;
+function wire(key, board) {
+  const d = wires[key], n = d.w.length, h = Math.max(76, n * 30 + 16), y = i => 28 + h / 2 + (i - (n - 1) / 2) * 30;
+  const name = d.b || board;
+  let s = pcb(4, 112, h, name, '#12324f') + pcb(226, 130, h, tr(d.n), PCB[d.m]);
+  s += name === 'ESP32' ? `<rect x="14" y="${28 + h / 2 - 26}" width="42" height="52" rx="3" fill="#c3ccd4"/>` : `<rect x="14" y="${28 + h / 2 - 26}" width="38" height="52" rx="3" fill="#05080b" stroke="#5c7a94"/>`;
+  s += part(d.m, 226, 130, h - 12);
+  d.w.forEach(([a, b, k], i) => { s += line(104, y(i), 238, y(i), k) + pad(104, y(i)) + pad(238, y(i)) + txt(92, y(i) + 5, a, 'end', '#fff') + txt(250, y(i) + 5, b, 'start', '#fff'); });
+  const alt = d.w.map(w => w[0] + ' → ' + w[1]).join(', ');
+  return `<figure><figcaption>${tr(d.n)}${d.o ? `<small>${t('opt')}</small>` : ''}</figcaption><svg viewBox="0 0 360 ${h + 32}" role="img" aria-label="${name} → ${tr(d.n)}: ${alt}">${s}</svg></figure>`;
+}
+function bridge() {
+  const it = lang === 'it', y = i => 58 + i * 30;
+  // two drawings, one per side of the CAN module: they stay readable on a phone
+  let a = pcb(4, 112, 136, 'ESP32', '#12324f') + pcb(226, 130, 136, 'SN65HVD230', PCB.can) + `<rect x="14" y="68" width="42" height="52" rx="3" fill="#c3ccd4"/>` + part('chip', 226, 130, 124);
+  [['3V3','3V3','v'],['GND','GND','g'],['5','CTX','a'],['4','CRX','c']].forEach(([p, q, k], i) => { a += line(104, y(i), 238, y(i), k) + pad(104, y(i)) + pad(238, y(i)) + txt(92, y(i) + 5, p, 'end', '#fff') + txt(250, y(i) + 5, q, 'start', '#fff'); });
+  let b = pcb(4, 112, 106, 'SN65HVD230', PCB.can) + txt(286, 18, it ? 'Cavo NMEA 2000' : 'NMEA 2000 cable', 'middle') + `<rect x="330" y="34" width="30" height="154" rx="10" fill="#2b3640"/>`;
+  [['CANH', it ? 'bianco' : 'white', 'w'],['CANL', it ? 'blu' : 'blue', 'a'],['GND', it ? 'nero' : 'black', 'g']].forEach(([p, q, k], i) => { b += line(104, y(i), 332, y(i), k) + pad(104, y(i)) + txt(92, y(i) + 5, p, 'end', '#fff') + txt(232, y(i) - 7, q, 'middle'); });
+  [[it ? 'rosso, 12 V: isolare' : 'red, 12 V: insulate', C.v],[it ? 'nudo: isolare' : 'bare: insulate', '#8c99a5']].forEach(([q, k], i) => { b += `<path d="M262 ${y(3 + i)}H332" stroke="${k}" stroke-width="5"/><path d="M254 ${y(3 + i) - 6}l12 12m0-12l-12 12" stroke="#d9142b" stroke-width="2.5"/>` + txt(244, y(3 + i) + 5, q, 'end'); });
+  const fig = (c, s, h, l) => `<figure><figcaption>${c}</figcaption><svg viewBox="0 0 360 ${h}" role="img" aria-label="${l}">${s}</svg></figure>`;
+  return fig(it ? 'Dall\'ESP32 al modulo CAN' : 'From the ESP32 to the CAN module', a, 170, '3V3 → 3V3, GND → GND, GPIO5 → CTX, GPIO4 → CRX')
+    + fig(it ? 'Dal modulo CAN alla rete di bordo' : 'From the CAN module to the boat network', b, 194, it ? 'CANH → bianco, CANL → blu, GND → nero; rosso e nudo non collegati' : 'CANH → white, CANL → blue, GND → black; red and bare not connected');
+}
+function pinmap(b) { // the two headers of the Heltec V3/V4, in their real order, with the pins in use coloured
+  const use = {};
+  b.w.forEach(k => wires[k].w.forEach(([p, q, c]) => { if (c !== 'v' && c !== 'g') use[p] = [({gps:'GPS', sd:'SD', buz:lang === 'it' ? 'Cicalino' : 'Buzzer', chip:lang === 'it' ? 'Bussola' : 'Compass'})[wires[k].m] + ' ' + q, C[c]]; }));
+  use['3V3'] = ['3V3', C.v]; use.GND = ['GND', C.g];
+  let s = `<rect x="118" y="12" width="164" height="452" rx="12" fill="#12324f"/><rect x="180" y="4" width="40" height="20" rx="5" fill="#c3ccd4"/>` + txt(200, 44, 'USB', 'middle', '#fff') + `<rect x="178" y="150" width="44" height="120" rx="4" fill="#05080b" stroke="#5c7a94"/>` + txt(200, 214, 'OLED', 'middle', '#8fb4d4');
+  [[J3, 132, 'end', 112, 148, 'start'], [J2, 268, 'start', 288, 252, 'end']].forEach(([J, x, an, ox, ix, ia]) => J.forEach((p, i) => {
+    const y = 34 + i * 24, u = use[p];
+    s += `<circle cx="${x}" cy="${y}" r="8" fill="${u ? u[1] : '#5d7a92'}" stroke="${u ? '#fff' : 'none'}" stroke-width="2"/>` + txt(ix, y + 5, p, ia, u ? '#fff' : '#86a2ba') + (u && u[0] !== p ? txt(ox, y + 5, u[0], an, u[1]) : '');
+  }));
+  return `<figure class="map"><figcaption>${t('map')}<small>${t('mapS')}</small></figcaption><svg viewBox="0 0 400 472" role="img" aria-label="${Object.entries(use).map(([p, u]) => p + ': ' + u[0]).join(', ')}">${s}</svg></figure>`;
+}
+function tdeck() {
+  let keys = '';
+  for (let r = 0; r < 4; r++) for (let c = 0; c < 10; c++) keys += `<rect x="${42 + c * 28}" y="${268 + r * 24}" width="23" height="18" rx="4" fill="#3b4650"/>`;
+  return `<figure class="map"><svg viewBox="0 0 360 390" role="img" aria-label="LilyGO T-Deck Plus"><rect x="20" y="20" width="320" height="360" rx="26" fill="#1d252c"/><rect x="42" y="38" width="276" height="186" rx="8" fill="#a9d4ee"/><path d="M42 150q60-40 110-6t90-30 76-18V46q0-8-8-8H50q-8 0-8 8z" fill="#efe4c8"/><path d="M190 214l12-34 12 34-12-7z" fill="#d9142b"/><path d="M202 178V120" stroke="#d9142b" stroke-width="2" stroke-dasharray="5 4"/><path d="M96 196l22 8-22 8 5-8z" fill="#0a6fd6"/>${txt(124, 209, 'Pippa')}<circle cx="180" cy="246" r="12" fill="#e8edf1"/><circle cx="177" cy="243" r="4" fill="#fff"/>${keys}</svg></figure>`;
+}
+
+// ---------- blocks ----------
+const parts = p => `<ul class="parts">${p.map(x => `<li><b>${x[lang === 'it' ? 0 : 1]}${x[4] ? `<em>${t('opt')}</em>` : ''}</b><span>${x[lang === 'it' ? 2 : 3]}</span></li>`).join('')}</ul>`;
+const ver = id => (versions[id] || '').split(' ')[0];
+const install = (b, name) => `<div class="install"><div><h3>${t('inst')}: ${name}</h3><ol class="steps"><li>${t('s1')}</li><li>${t('s2')}</li><li>${t('s3')}</li></ol><p>${tr(b.k)}</p></div>
+<div><esp-web-install-button manifest="../firmware/${b.id}.json"><button slot="activate">${t('install')}</button><span slot="unsupported" class="nosupport">${t('unsup')}</span><span slot="not-allowed" class="nosupport">${t('unsup')}</span></esp-web-install-button>
+<small>${ver(b.id) ? t('version') + ' ' + ver(b.id) + '<br>' : ''}<a href="../firmware/${b.id}.bin" download>${t('bin')}</a>. ${t('binNote')}<br><a href="${b.src}">${t('src')}</a></small></div></div>`;
+
+function showBoard() {
+  const b = BOARDS.find(x => x.id === cur), n = tr(b.n);
+  document.querySelectorAll('#pick button').forEach(e => e.setAttribute('aria-pressed', e.dataset.id === cur));
+  if (b.soon) { $('board').innerHTML = `<h2>${n}</h2><p>${t('soon')}</p><p>${t('soon2')} <a href="#opzionali">${t('cta2')}</a></p>`; return; }
+  const map = b.b === 'Heltec V3' || b.b === 'Heltec V4';
+  $('board').innerHTML = `<div class="two"><div><h2>${n}</h2><p>${tr(b.d)}</p><h3 style="margin-top:24px">${t('parts')}</h3>${parts(b.p)}</div><div>${map ? pinmap(b) : b.w ? `<h3>${t('wire')}</h3><p>${t('wireP')}</p><div style="display:grid;gap:16px">${b.w.map(k => wire(k, b.b)).join('')}</div>` : tdeck()}</div></div>`
+    + (map ? `<h3 style="margin-top:36px;font-size:24px">${t('wire')}</h3><p>${t('wireP')}</p>${b.note ? `<p class="warn">${tr(b.note)}</p>` : ''}` : '')
+    + (map ? `<div class="draws">${b.w.map(k => wire(k, b.b)).join('')}</div>` : '') + install(b, n);
+}
+function render() {
+  document.documentElement.lang = lang;
+  document.querySelectorAll('[data-t]').forEach(e => { e.textContent = t(e.dataset.t); });
+  document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', b.dataset.l === lang));
+  $('pick').innerHTML = BOARDS.map(b => `<button type="button" data-id="${b.id}"><b>${tr(b.n)}</b><span>${tr(b.s)}</span><span class="st ${b.ok ? 'ok' : 'no'}">${tr(b.st)}</span></button>`).join('');
+  document.querySelectorAll('#pick button').forEach(e => { e.onclick = () => { cur = e.dataset.id; showBoard(); $('board').parentNode.scrollIntoView(); }; });
+  $('appSteps').innerHTML = t('appS').map(s => `<li>${s}</li>`).join('');
+  $('cardSteps').innerHTML = t('cardS').map(s => `<li>${s}</li>`).join('');
+  $('opts').innerHTML = OPTS.map(o => `<article class="opt" id="${o.id}"><div class="two"><div><h2>${tr(o.n)}</h2><p>${tr(o.d)}</p><h3 style="margin-top:24px">${t('parts')}</h3>${parts(o.p)}</div><div style="display:grid;gap:16px">${o.fig()}</div></div>${o.warn ? `<p class="warn">${tr(o.warn)}</p>` : ''}${install(o, tr(o.n))}</article>`).join('');
+  $('links').innerHTML = `<a href="../">${t('all')}</a>`;
+  const boat = (x, y, k) => `<g transform="translate(${x} ${y}) scale(${k})"><path d="M246 96Q178 196 124 326H246Z" fill="#ffc928"/><path d="M268 88Q360 186 408 326H268Z" fill="#fff"/><path d="M268 88Q318 190 330 326H268Z" fill="#dfeaf3"/><rect x="247" y="74" width="16" height="276" fill="#c62828"/><path d="M76 342H440Q426 404 382 430H140Q94 404 76 342Z" fill="#1e8fe0"/><path d="M88 372H434Q420 408 382 430H140Q104 410 88 372Z" fill="#1468ab"/></g>`;
+  const say = (x, y, w, s, f, c) => `<rect x="${x}" y="${y}" width="${w}" height="46" rx="16" fill="${f}"/><text x="${x + w / 2}" y="${y + 30}" text-anchor="middle" font-size="19" font-weight="600" fill="${c}">${s}</text>`;
+  $('sea').setAttribute('aria-label', t('sea'));
+  $('sea').innerHTML = `<defs><linearGradient id="w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4f97c9"/><stop offset="1" stop-color="#0f4673"/></linearGradient></defs>
+<path d="M0 232Q180 190 330 214T640 206T980 214T1200 196V260H0Z" fill="#9cc6e2"/><rect y="236" width="1200" height="144" fill="url(#w)"/>
+<g fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"><path d="M538 122q12 18 0 36M556 108q22 32 0 64M574 94q32 46 0 92"/><path d="M702 122q-12 18 0 36M684 108q-22 32 0 64M666 94q-32 46 0 92"/></g>
+${boat(290, 26, .6)}${boat(642, 64, .5)}
+<path d="M0 294q75-14 150 0t150 0 150 0 150 0 150 0 150 0 150 0 150 0V380H0Z" fill="#165586" opacity=".75"/><path d="M0 330q100-16 200 0t200 0 200 0 200 0 200 0 200 0V380H0Z" fill="#0b2a45" opacity=".65"/>
+${say(440, 14, 222, t('m1'), '#fff', '#0c2236')}${say(684, 38, 190, t('m2'), '#0a6fd6', '#fff')}`;
+  showBoard();
+}
+document.querySelectorAll('.lang button').forEach(b => { b.onclick = () => { lang = b.dataset.l; try { localStorage.setItem('lang', lang); } catch (e) {} render(); }; });
+render();
+fetch('../firmware/versions.json').then(r => r.json()).then(j => { j.forEach(v => { versions[v.id] = v.version; }); render(); }).catch(() => {});
+}
+</script>
+</body>
+</html>
