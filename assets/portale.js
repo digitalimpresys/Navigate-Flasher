@@ -10,8 +10,10 @@ const PORTALE = {
 };
 {
   const root = document.documentElement;
+  const title = document.querySelector('title[data-en]'), titleIt = document.title;
   const setLang = l => {
     root.lang = l;
+    if (title) document.title = l === 'en' ? title.dataset.en : titleIt;
     document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', b.dataset.l === l));
   };
   let lang = (navigator.language || 'it').startsWith('it') ? 'it' : 'en';
