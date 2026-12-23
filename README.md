@@ -46,27 +46,20 @@ python3 -m http.server 8010 --bind 127.0.0.1
 
 then open `http://localhost:8010` in Chrome.
 
-## Moving it to its own server
+## On navigatecore.net
 
-It needs a domain with `https`, or the install buttons will not work. Make the package:
+The same files run on GitHub Pages and on the domain: `assets/portale.js` recognises the domain and there uses the `https` demo and the matching privacy text.
 
-```
-git archive --format=zip -o portale.zip HEAD index.html assets navigate-core junior flasher privacy firmware
-```
-
-unzip it on the server, for example in `/var/www/navigate`, and serve it. With [Caddy](https://caddyserver.com), which gets the certificates by itself (not tried yet on the real server; replace the domain):
+The server already has Caddy serving another site, so nothing is installed: `server/installa.sh` adds `server/navigatecore.caddy` to its configuration. It needs three A records (`navigatecore.net`, `www`, `demo`) pointing to the server, and no AAAA record:
 
 ```
-example.com {
-    root * /var/www/navigate
-    file_server
-}
-demo.example.com {
-    reverse_proxy localhost:8080
-}
+curl -fsSLO https://raw.githubusercontent.com/digitalimpresys/Navigate-Flasher/main/server/installa.sh
+sudo bash installa.sh
 ```
 
-Then, in `assets/portale.js`, set the demo to `https://demo.example.com/`; in `navigate-core/index.html` and `privacy/index.html` remove the notes about the unencrypted connection, and in `privacy/index.html` replace the line about GitHub Pages. Keep the GitHub Pages copy on line until the address of the privacy policy has been changed on Google Play.
+It stops without changing anything if the domain does not point there yet or if Caddy is running a configuration other than its file, keeps a copy of the Caddyfile, and puts it back if Caddy refuses the new one or the other site changes its answer. Run it again to update the pages.
+
+The privacy policy address given to Google Play is the GitHub Pages one: keep that copy on line until it has been changed there.
 
 ## Checked so far
 
