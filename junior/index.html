@@ -7,7 +7,8 @@
 <meta name="description" content="Posizione, chat e allarme di abbordo tra barche via radio LoRa. Gratuito: scegli la scheda, collega i componenti, installa il firmware dal browser.">
 <link rel="icon" href="icona.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icona-192.png">
-<script type="module" src="https://unpkg.com/esp-web-tools@10/dist/web/install-button.js?module"></script>
+<link rel="stylesheet" href="../assets/portale.css">
+<script type="module" src="../assets/esp-web-tools/install-button.js"></script>
 <style>
 :root{color-scheme:light;--ink:#0c2236;--dim:#4a6076;--sky:#8fc3ea;--sea:#1d5f92;--deep:#0b2a45;--blue:#0a6fd6;--line:#cfdbe6;--sun:#ffc928;--red:#d9142b}
 *{box-sizing:border-box;min-width:0}
@@ -24,11 +25,6 @@ a{color:var(--blue)}
 :focus-visible{outline:3px solid var(--sun);outline-offset:2px}
 /* first screen */
 .hero{background:linear-gradient(#6fb0e2,#cbe5f6 78%);padding:0;position:relative}
-.top{display:flex;align-items:center;gap:12px;padding:14px max(5vw,16px);font-weight:700}
-.top img{width:40px;height:40px}
-.lang{margin-left:auto;display:flex;gap:4px;flex:none}
-.lang button{flex:none;font:inherit;font-size:15px;font-weight:600;min-height:44px;padding:0 10px;border:0;border-radius:10px;background:none;color:var(--ink);cursor:pointer}
-.lang button[aria-pressed=true]{background:#fff}
 .hero .txt{padding:clamp(20px,4vw,48px) max(5vw,16px) 0}
 .hero .txt p{font-size:19px;max-width:56ch}
 .hero svg{display:block;width:100%;height:clamp(250px,32vw,640px)}
@@ -79,9 +75,17 @@ footer a{color:#9fd4ff}
 </style>
 </head>
 <body>
+<div class="bar">
+  <a class="home" href="../"><img src="../junior/icona.svg" alt="" width="34" height="34">Navigate</a>
+  <nav aria-label="Navigate">
+    <a href="../">Home</a>
+    <a href="../navigate-core/">Navigate Core</a>
+    <a href="../junior/" aria-current="page">Navigate Core Junior</a>
+    <a href="../privacy/"><span class="it">Privacy e contatti</span><span class="en">Privacy and contacts</span></a>
+  </nav>
+  <div class="lang"><button type="button" data-l="it">Italiano</button><button type="button" data-l="en">English</button></div>
+</div>
 <header class="hero">
-  <div class="top"><img src="icona.svg" alt=""><span>Navigate Core Junior</span>
-    <div class="lang"><button type="button" data-l="it">Italiano</button><button type="button" data-l="en">English</button></div></div>
   <div class="txt"><div class="in">
     <h1 data-t="h1"></h1>
     <p data-t="lead"></p>
@@ -91,20 +95,30 @@ footer a{color:#9fd4ff}
 </header>
 
 <main>
-<section class="band" id="scheda"><div class="in">
+<section class="band" id="funzioni"><div class="in">
+  <h2><span class="it">Cosa fa</span><span class="en">What it does</span></h2>
+  <p><span class="it">La scheda a bordo sente le altre barche e tiene la guardia. Il telefono si collega alla sua rete WiFi e mostra tutto.</span><span class="en">The board on your boat hears the other boats and keeps watch. The phone joins its WiFi network and shows everything.</span></p>
+  <div class="shots">
+  <figure><img class="shot it" src="../assets/img/junior-allarme-it.webp" width="1280" height="720" alt="Radar delle barche vicine e carta, con avviso di rischio collisione" loading="lazy"><img class="shot en" src="../assets/img/junior-allarme-en.webp" width="1280" height="720" alt="Radar of nearby boats and chart, with a collision warning" loading="lazy"><figcaption><b><span class="it">Allarme di abbordo</span><span class="en">Collision alarm</span></b><span class="it">Calcola quanto passerete vicini e tra quanto, e suona se c'è rischio. Profili per porto, costa, mare aperto e notte.</span><span class="en">Works out how close you will pass and when, and sounds if there is a risk. Profiles for harbour, coast, open sea and night.</span></figcaption></figure>
+  <figure><img class="shot it" src="../assets/img/junior-chat-it.webp" width="1280" height="720" alt="Messaggi tra barche" loading="lazy"><img class="shot en" src="../assets/img/junior-chat-en.webp" width="1280" height="720" alt="Messages between boats" loading="lazy"><figcaption><b><span class="it">Chat tra barche</span><span class="en">Boat-to-boat chat</span></b><span class="it">A tutti o a una barca sola, con conferma di consegna. I messaggi non sono cifrati.</span><span class="en">To everyone or one boat, with delivery confirmation. Messages are not encrypted.</span></figcaption></figure>
+  <figure><img class="shot it" src="../assets/img/junior-carteggio-it.webp" width="1280" height="720" alt="Carta con waypoint e rotte" loading="lazy"><img class="shot en" src="../assets/img/junior-carteggio-en.webp" width="1280" height="720" alt="Chart with waypoints and routes" loading="lazy"><figcaption><b><span class="it">Carta, waypoint e rotte</span><span class="en">Chart, waypoints and routes</span></b><span class="it">Anche uomo a mare, traccia e allarme ancora. Le carte vengono da internet o dalla scheda SD.</span><span class="en">Plus man overboard, track and anchor alarm. Charts come from the internet or the SD card.</span></figcaption></figure>
+  <figure><img class="shot it" src="../assets/img/junior-vento-it.webp" width="1280" height="720" alt="Strumento del vento apparente accanto alla carta" loading="lazy"><img class="shot en" src="../assets/img/junior-vento-en.webp" width="1280" height="720" alt="Apparent wind instrument beside the chart" loading="lazy"><figcaption><b><span class="it">Vento e strumenti</span><span class="en">Wind and instruments</span></b><span class="it">Facoltativi, se la barca ha una rete NMEA 2000.</span><span class="en">Optional, if the boat has an NMEA 2000 network.</span></figcaption></figure>
+  </div>
+</div></section>
+<section class="band sel" id="scheda"><div class="in">
   <h2 data-t="pickT"></h2>
   <p data-t="pickP"></p>
   <div class="pick" id="pick"></div>
 </div></section>
 
-<section class="band sel"><div class="in" id="board" aria-live="polite"></div></section>
+<section class="band"><div class="in" id="board" aria-live="polite"></div></section>
 
-<section class="band" id="app"><div class="in two">
+<section class="band sel" id="app"><div class="in two">
   <div><h2 data-t="appT"></h2><ol class="steps" id="appSteps"></ol></div>
   <div><h2 data-t="cardT"></h2><ol class="steps" id="cardSteps"></ol></div>
 </div></section>
 
-<section class="band sel" id="opzionali"><div class="in">
+<section class="band" id="opzionali"><div class="in">
   <h2 data-t="optT"></h2>
   <p data-t="optP"></p>
   <div id="opts"></div>
@@ -113,6 +127,7 @@ footer a{color:#9fd4ff}
 
 <footer class="band"><div class="in"><p data-t="foot1"></p><p data-t="foot2"></p><p id="links"></p></div></footer>
 
+<script src="../assets/portale.js"></script>
 <script>
 'use strict';
 {
@@ -324,7 +339,7 @@ function render() {
   $('appSteps').innerHTML = t('appS').map(s => `<li>${s}</li>`).join('');
   $('cardSteps').innerHTML = t('cardS').map(s => `<li>${s}</li>`).join('');
   $('opts').innerHTML = OPTS.map(o => `<article class="opt" id="${o.id}"><div class="two"><div><h2>${tr(o.n)}</h2><p>${tr(o.d)}</p><h3 style="margin-top:24px">${t('parts')}</h3>${parts(o.p)}</div><div style="display:grid;gap:16px">${o.fig()}</div></div>${o.warn ? `<p class="warn">${tr(o.warn)}</p>` : ''}${install(o, tr(o.n))}</article>`).join('');
-  $('links').innerHTML = `<a href="../">${t('all')}</a>`;
+  $('links').innerHTML = `<a href="../flasher/">${t('all')}</a> · <a href="../privacy/">${lang === 'it' ? 'Privacy e contatti' : 'Privacy and contacts'}</a>`;
   const boat = (x, y, k) => `<g transform="translate(${x} ${y}) scale(${k})"><path d="M246 96Q178 196 124 326H246Z" fill="#ffc928"/><path d="M268 88Q360 186 408 326H268Z" fill="#fff"/><path d="M268 88Q318 190 330 326H268Z" fill="#dfeaf3"/><rect x="247" y="74" width="16" height="276" fill="#c62828"/><path d="M76 342H440Q426 404 382 430H140Q94 404 76 342Z" fill="#1e8fe0"/><path d="M88 372H434Q420 408 382 430H140Q104 410 88 372Z" fill="#1468ab"/></g>`;
   const say = (x, y, w, s, f, c) => `<rect x="${x}" y="${y}" width="${w}" height="46" rx="16" fill="${f}"/><text x="${x + w / 2}" y="${y + 30}" text-anchor="middle" font-size="19" font-weight="600" fill="${c}">${s}</text>`;
   $('sea').setAttribute('aria-label', t('sea'));
