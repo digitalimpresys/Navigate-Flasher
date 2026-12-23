@@ -146,8 +146,6 @@ it: {
   unsup: 'Questo browser non può installare: usa Chrome o Edge su un computer.',
   bin: 'Scarica il file .bin', src: 'Codice sorgente', binNote: 'Per esptool: indirizzo 0x0.',
   s1: 'Collega la scheda al computer con un cavo USB che porti i dati.', s2: 'Premi Installa, scegli la porta seriale e conferma.', s3: 'Aspetta circa un minuto senza scollegare. Alla prima installazione accetta la cancellazione, negli aggiornamenti rifiutala per tenere le impostazioni.',
-  soon: 'Il firmware per un ESP32 generico con modulo radio LoRa separato non esiste ancora. Quando sarà pronto e provato, qui troverai componenti, schema e tasto di installazione.',
-  soon2: 'Un ESP32 serve già oggi per gli opzionali: bussola e ponte NMEA 2000.',
   appT: 'Collega il telefono',
   appS: ['Accendi la scheda, con l\'antenna LoRa montata.', 'Sul telefono scegli la rete WiFi <b>Navigate-</b> seguita dal nome della scheda. La password iniziale è <b>navigate</b>.', PORTALE.play.online ? `Apri l'app <a href="${PORTALE.play.url}">Navigate Core Junior</a>, che avrai già scaricato da Google Play. Senza app, apri <b>http://192.168.4.1</b> nel browser.` : 'Apri l\'app Navigate Core Junior. L\'app Android arriverà su Google Play: nel frattempo apri <b>http://192.168.4.1</b> nel browser.', 'Nelle impostazioni dai un nome alla barca e cambia la password.'],
   cardT: 'Metti le carte sulla SD',
@@ -171,8 +169,6 @@ en: {
   unsup: 'This browser cannot install: use Chrome or Edge on a computer.',
   bin: 'Download the .bin file', src: 'Source code', binNote: 'For esptool: address 0x0.',
   s1: 'Plug the board into the computer with a USB cable that carries data.', s2: 'Press Install, choose the serial port and confirm.', s3: 'Wait about a minute without unplugging. On the first installation accept the erase; on updates decline it to keep the settings.',
-  soon: 'There is no firmware yet for a generic ESP32 with a separate LoRa radio module. When it is ready and tested, parts, drawing and install button will be here.',
-  soon2: 'An ESP32 is already used for the add-ons: compass and NMEA 2000 bridge.',
   appT: 'Connect the phone',
   appS: ['Switch the board on, with the LoRa antenna fitted.', 'On the phone choose the WiFi network <b>Navigate-</b> followed by the board\'s name. The first password is <b>navigate</b>.', PORTALE.play.online ? `Open the <a href="${PORTALE.play.url}">Navigate Core Junior</a> app, downloaded beforehand from Google Play. Without the app, open <b>http://192.168.4.1</b> in the browser.` : 'Open the Navigate Core Junior app. The Android app is coming to Google Play: until then open <b>http://192.168.4.1</b> in the browser.', 'In the settings name your boat and change the password.'],
   cardT: 'Put the charts on the SD card',
@@ -234,8 +230,7 @@ const BOARDS = [
    p:[['Heltec WiFi LoRa 32 V2, 868 MHz','Heltec WiFi LoRa 32 V2, 868 MHz','Con porta micro USB.','With micro USB port.'],P.ant,
       ['Modulo GPS seriale a 3,3 V','Serial GPS module, 3.3 V','La velocità viene riconosciuta da sola.','The speed is detected automatically.'],
       ['Cavo micro USB dati','Micro USB data cable','Per installare e per alimentare.','To install and to power it.'],P.buz],
-   k:L('Se la porta non compare, installa il driver CP210x.','If the port does not appear, install the CP210x driver.')},
-  {id:'esp32', n:L('ESP32 generico','Generic ESP32'), s:L('Con modulo radio LoRa separato, da assemblare.','With a separate LoRa radio module, to assemble.'), st:L('In preparazione','In preparation'), soon:1}
+   k:L('Se la porta non compare, installa il driver CP210x.','If the port does not appear, install the CP210x driver.')}
 ];
 const OPTS = [
   {id:'giroscopio-espnow', n:L('Bussola magnetica','Magnetic compass'), src:ESPNOW,
@@ -324,7 +319,6 @@ const install = (b, name) => `<div class="install"><div><h3>${t('inst')}: ${name
 function showBoard() {
   const b = BOARDS.find(x => x.id === cur), n = tr(b.n);
   document.querySelectorAll('#pick button').forEach(e => e.setAttribute('aria-pressed', e.dataset.id === cur));
-  if (b.soon) { $('board').innerHTML = `<h2>${n}</h2><p>${t('soon')}</p><p>${t('soon2')} <a href="#opzionali">${t('cta2')}</a></p>`; return; }
   const map = b.b === 'Heltec V3' || b.b === 'Heltec V4';
   $('board').innerHTML = `<div class="two"><div><h2>${n}</h2><p>${tr(b.d)}</p><h3 style="margin-top:24px">${t('parts')}</h3>${parts(b.p)}</div><div>${map ? pinmap(b) : b.w ? `<h3>${t('wire')}</h3><p>${t('wireP')}</p><div style="display:grid;gap:16px">${b.w.map(k => wire(k, b.b)).join('')}</div>` : tdeck()}</div></div>`
     + (map ? `<h3 style="margin-top:36px;font-size:24px">${t('wire')}</h3><p>${t('wireP')}</p>${b.note ? `<p class="warn">${tr(b.note)}</p>` : ''}` : '')
