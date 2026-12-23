@@ -57,7 +57,7 @@ curl -fsSLO https://raw.githubusercontent.com/digitalimpresys/Navigate-Flasher/m
 sudo bash installa.sh
 ```
 
-It stops without changing anything if the domain does not point there yet or if Caddy is running a configuration other than its file, keeps a copy of the Caddyfile, and puts it back if Caddy refuses the new one or the other site changes its answer. Run it again to update the pages.
+It stops without changing anything if the domain does not point there yet or if Caddy is running a configuration other than its file, keeps a copy of the Caddyfile, and puts it back if Caddy does not take the new one or another site changes its answer. Run it again to update the pages: Caddy is not reloaded when its configuration has not changed. It does not wait for the reload to end, because Caddy serves the new configuration at once but completes the reload only when the open connections close.
 
 The privacy policy address given to Google Play is the GitHub Pages one: keep that copy on line until it has been changed there.
 
