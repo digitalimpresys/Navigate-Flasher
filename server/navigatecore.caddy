@@ -1,0 +1,16 @@
+# Portale Navigate e demo di Navigate Core. Lo installa server/installa.sh
+# in /etc/caddy/navigatecore.caddy, richiamato con "import" dal Caddyfile.
+navigatecore.net {
+	root * /var/www/navigatecore
+	encode gzip
+	header Cache-Control no-cache
+	file_server
+}
+
+www.navigatecore.net {
+	redir https://navigatecore.net{uri} permanent
+}
+
+demo.navigatecore.net {
+	reverse_proxy 127.0.0.1:8080
+}

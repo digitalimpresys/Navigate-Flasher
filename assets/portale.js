@@ -1,8 +1,8 @@
 'use strict';
-// Le cose da cambiare quando il portale passa sul server definitivo.
+// Lo stesso portale gira su navigatecore.net e su GitHub Pages: cambiano la demo e qualche riga di testo.
+const SUL_DOMINIO = /(^|\.)navigatecore\.net$/.test(location.hostname);
 const PORTALE = {
-  // Demo di Navigate Core. Con dominio e https: 'https://demo.<dominio>/'
-  demo: 'http://80.211.90.24:8080/',
+  demo: SUL_DOMINIO ? 'https://demo.navigatecore.net/' : 'http://80.211.90.24:8080/',
   // App su Google Play: con online a false i collegamenti spariscono (per esempio se l'app viene ritirata).
   play: {url: 'https://play.google.com/store/apps/details?id=com.navigatecorejunior.app', online: true},
   // Contatti pubblici: finché sono vuoti la pagina dice che arriveranno.
@@ -10,6 +10,7 @@ const PORTALE = {
 };
 {
   const root = document.documentElement;
+  root.classList.toggle('sul-dominio', SUL_DOMINIO);
   const title = document.querySelector('title[data-en]'), titleIt = document.title;
   const setLang = l => {
     root.lang = l;
