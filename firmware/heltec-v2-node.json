@@ -1,6 +1,6 @@
 {
  "name": "Navigate node, Heltec V2",
- "version": "0.15.1 Navigate Core Basic: strumenti NMEA 2000 e navi AIS dal ponte ESP-NOW, allarme di collisione anche per l'AIS",
+ "version": "0.16.0 Navigate Core Basic: collegamento via cavo USB con l'app Android, WiFi più stabile, strumenti NMEA 2000 e navi AIS",
  "new_install_prompt_erase": true,
  "builds": [
   {
