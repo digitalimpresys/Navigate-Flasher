@@ -1,6 +1,6 @@
 {
  "name": "Navigate T-Deck Plus",
- "version": "2026-12-25d Navigate: modalità nodo, WiFi più stabile con app e tablet, strumenti NMEA 2000 e navi AIS",
+ "version": "2026-12-25e Navigate: collegamento via cavo USB con l'app Android, modalità nodo, WiFi stabile, NMEA 2000 e AIS",
  "new_install_prompt_erase": true,
  "builds": [
   {
