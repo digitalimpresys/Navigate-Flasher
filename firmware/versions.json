@@ -2,8 +2,8 @@
  {
   "id": "tdeck-plus",
   "name": "Navigate T-Deck Plus",
-  "version": "2026-11-28b Navigate: giroscopio ESP-NOW facoltativo, stima senza GPS, scatola nera",
-  "size": 1241088
+  "version": "2026-12-25 Navigate: strumenti NMEA 2000 e navi AIS dal ponte ESP-NOW, allarme di collisione anche per l'AIS",
+  "size": 1251296
  },
  {
   "id": "heltec-v4-node",
