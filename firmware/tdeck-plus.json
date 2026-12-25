@@ -1,6 +1,6 @@
 {
  "name": "Navigate T-Deck Plus",
- "version": "2026-12-25 Navigate: strumenti NMEA 2000 e navi AIS dal ponte ESP-NOW, allarme di collisione anche per l'AIS",
+ "version": "2026-12-25d Navigate: modalità nodo, WiFi più stabile con app e tablet, strumenti NMEA 2000 e navi AIS",
  "new_install_prompt_erase": true,
  "builds": [
   {
