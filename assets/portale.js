@@ -25,6 +25,25 @@ const PORTALE = {
     setLang(b.dataset.l);
   }));
 
+  // Tablet e telefono: le voci del menu e le lingue stanno in un menu a discesa (vedi portale.css)
+  document.querySelectorAll('.bar').forEach(bar => {
+    const nav = bar.querySelector('nav');
+    if (!nav) return;
+    nav.id = nav.id || 'menu-portale';
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'menu-btn';
+    btn.setAttribute('aria-controls', nav.id);
+    btn.setAttribute('aria-expanded', 'false');
+    btn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span class="it">Menu</span><span class="en">Menu</span>';
+    nav.before(btn);
+    bar.classList.add('a-discesa');
+    const set = open => { bar.classList.toggle('aperto', open); btn.setAttribute('aria-expanded', open); };
+    btn.addEventListener('click', () => set(!bar.classList.contains('aperto')));
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') set(false); });
+    document.addEventListener('click', e => { if (!bar.contains(e.target)) set(false); });
+  });
+
   document.querySelectorAll('a[data-demo]').forEach(a => { a.href = PORTALE.demo; });
 
   document.querySelectorAll('a[data-play]').forEach(a => { a.href = PORTALE.play.url; a.hidden = !PORTALE.play.online; });
