@@ -27,7 +27,7 @@ a{color:var(--blue)}
 .hero{background:linear-gradient(#6fb0e2,#cbe5f6 78%);padding:0;position:relative}
 .hero .txt{padding:clamp(20px,4vw,48px) max(5vw,16px) clamp(36px,5vw,64px)}
 .hero .txt p{font-size:19px;max-width:56ch}
-.hero svg{display:block;width:100%;height:clamp(250px,32vw,640px)}
+.hero svg{display:block;width:100%;height:clamp(266px,34vw,680px)}
 .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
 .btn,esp-web-install-button button{font:inherit;font-weight:700;display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border:0;border-radius:12px;background:var(--blue);color:#fff;text-decoration:none;cursor:pointer}
 .btn.alt{background:#fff;color:var(--ink)}
@@ -95,7 +95,7 @@ footer a{color:#9fd4ff}
     <p data-t="lead"></p>
     <div class="cta"><a class="btn" href="#scheda" data-t="cta1"></a><a class="btn alt" href="#opzionali" data-t="cta2"></a></div>
   </div></div>
-  <svg id="sea" viewBox="0 0 1200 380" preserveAspectRatio="xMidYMax slice" role="img"></svg>
+  <svg id="sea" viewBox="0 -24 1200 404" preserveAspectRatio="xMidYMax slice" role="img"></svg>
 </header>
 
 <main>
@@ -344,14 +344,19 @@ function render() {
   $('opts').innerHTML = OPTS.map(o => `<article class="opt" id="${o.id}"><div class="two"><div><h2>${tr(o.n)}</h2><p>${tr(o.d)}</p><h3 style="margin-top:24px">${t('parts')}</h3>${parts(o.p)}</div><div style="display:grid;gap:16px">${o.fig()}</div></div>${o.warn ? `<p class="warn">${tr(o.warn)}</p>` : ''}${install(o, tr(o.n))}</article>`).join('');
   $('links').innerHTML = `<a href="../flasher/">${t('all')}</a> · <a href="../privacy/">${lang === 'it' ? 'Privacy e contatti' : 'Privacy and contacts'}</a>`;
   const boat = (x, y, k) => `<g transform="translate(${x} ${y}) scale(${k})"><path d="M246 96Q178 196 124 326H246Z" fill="#ffc928"/><path d="M268 88Q360 186 408 326H268Z" fill="#fff"/><path d="M268 88Q318 190 330 326H268Z" fill="#dfeaf3"/><rect x="247" y="74" width="16" height="276" fill="#c62828"/><path d="M76 342H440Q426 404 382 430H140Q94 404 76 342Z" fill="#1e8fe0"/><path d="M88 372H434Q420 408 382 430H140Q104 410 88 372Z" fill="#1468ab"/></g>`;
-  const say = (x, y, w, s, f, c) => `<rect x="${x}" y="${y}" width="${w}" height="46" rx="16" fill="${f}"/><text x="${x + w / 2}" y="${y + 30}" text-anchor="middle" font-size="19" font-weight="600" fill="${c}">${s}</text>`;
+  // nuvoletta ovale: la coda parte dal bordo tra gli angoli a1 e a2 (gradi) e punta in (tx, ty); f = colori ombra, mezza ombra, fondo
+  const say = (id, x, y, rx, ry, a1, a2, tx, ty, s, f, c) => {
+    const at = a => { const r = a * Math.PI / 180; return [x + rx * Math.cos(r), y + ry * Math.sin(r)].map(v => v.toFixed(1)).join(' '); };
+    const d = `M${at(a2)}A${rx} ${ry} 0 1 1 ${at(a1)}L${tx} ${ty}Z`;
+    return `<clipPath id="${id}"><path d="${d}"/></clipPath><g clip-path="url(#${id})"><path d="${d}" fill="${f[0]}"/><ellipse cx="${x + 5}" cy="${y - 5}" rx="${rx}" ry="${ry}" fill="${f[1]}"/><ellipse cx="${x + 10}" cy="${y - 10}" rx="${rx}" ry="${ry}" fill="${f[2]}"/></g><path d="${d}" fill="none" stroke="#0c2236" stroke-width="2.5" stroke-linejoin="round"/><text x="${x}" y="${y + 6}" text-anchor="middle" font-size="19" font-weight="600" fill="${c}">${s}</text>`;
+  };
   $('sea').setAttribute('aria-label', t('sea'));
   $('sea').innerHTML = `<defs><linearGradient id="w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4f97c9"/><stop offset="1" stop-color="#0f4673"/></linearGradient></defs>
 <path d="M0 232Q180 190 330 214T640 206T980 214T1200 196V260H0Z" fill="#9cc6e2"/><rect y="236" width="1200" height="144" fill="url(#w)"/>
 <g fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"><path d="M538 122q12 18 0 36M556 108q22 32 0 64M574 94q32 46 0 92"/><path d="M702 122q-12 18 0 36M684 108q-22 32 0 64M666 94q-32 46 0 92"/></g>
 ${boat(290, 26, .6)}${boat(642, 64, .5)}
 <path d="M0 294q75-14 150 0t150 0 150 0 150 0 150 0 150 0 150 0 150 0V380H0Z" fill="#165586" opacity=".75"/><path d="M0 330q100-16 200 0t200 0 200 0 200 0 200 0 200 0V380H0Z" fill="#0b2a45" opacity=".65"/>
-${say(440, 14, 222, t('m1'), '#fff', '#0c2236')}${say(684, 38, 190, t('m2'), '#0a6fd6', '#fff')}`;
+${say('b1', 528, 20, 122, 40, 108, 124, 474, 94, t('m1'), ['#bccddc', '#dde7f0', '#fff'], '#0c2236')}${say('b2', 770, 46, 101, 38, 58, 78, 790, 112, t('m2'), ['#074a92', '#085cb4', '#0a6fd6'], '#fff')}`;
   showBoard();
 }
 document.querySelectorAll('.lang button').forEach(b => { b.onclick = () => { lang = b.dataset.l; try { localStorage.setItem('lang', lang); } catch (e) {} render(); }; });
