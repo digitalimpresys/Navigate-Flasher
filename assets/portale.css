@@ -54,6 +54,17 @@ img{max-width:100%;height:auto}
 .night a:not(.btn){color:#9fd4ff}
 .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,4vw,56px);align-items:center}
 
+/* Badge ufficiali degli store, in alto a destra. Da non modificare: App Store per primo, spazio libero di
+   almeno 1/4 dell'altezza. I PNG di Google hanno gia' un margine trasparente, tolto con i margini negativi. */
+.stores{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:16px;margin:0 0 24px}
+.stores .nome{width:100%;text-align:right;font-weight:600;font-size:16px;line-height:1.2}
+.stores a{display:block;height:48px}
+.stores img{display:block;height:48px;width:auto;max-width:none}
+.stores .gp img.it{height:62.5px;margin:-7.25px 0}
+.stores .gp img.en{height:71.43px;margin:-11.71px}
+@media(max-width:600px){.stores{justify-content:center}.stores .nome{text-align:center}}
+@media(min-width:900px){.stores{float:right;width:322px;margin:0 0 24px 32px}}
+
 /* le due strade della home */
 .paths{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,48px)}
 .paths article{display:grid;grid-template-rows:subgrid;grid-row:span 5;gap:12px}
