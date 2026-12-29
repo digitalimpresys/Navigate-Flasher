@@ -1,6 +1,6 @@
 # Navigate portal and installer
 
-The Navigate web site: home, Navigate Core, Navigate Core Junior, privacy and contacts, plus the installer. Plain static files with relative links, no build step and nothing loaded from other sites: the same folder works on GitHub Pages and on any web server.
+The Navigate web site: home, Navigate Core, Navigate Core Junior, privacy and contacts, plus the installer. Plain static files with relative links, no build step: the same folder works on GitHub Pages and on any web server.
 
 The installer (`flasher/`) is a web page that installs the Navigate firmware on a board straight from the browser, for people who do not want to deal with repositories and compilers. It uses [ESP Web Tools](https://esphome.github.io/esp-web-tools/): Chrome or Edge on a computer, a USB cable, one button per board.
 
@@ -25,6 +25,8 @@ The Raspberry Pi Pico W is not an ESP board: the page offers its `.uf2` file, to
 - `assets/portale.js`: address of the demo, Google Play and App Store links (`online: false` hides them) and public contacts, at the top of the file. `assets/portale.css`: shared style. `assets/img/`: screenshots and the official store badges, unmodified (`app-store-*.svg` from tools.applemediaservices.com, `google-play-*.png` from play.google.com).
 - `assets/esp-web-tools/`: ESP Web Tools 10.5.2 (Apache-2.0), copied from `dist/web` of the npm package.
 - `junior/index.html`: the page for Navigate Core Junior (T-Deck Plus, Heltec V3, V4 and V2, compass, NMEA 2000 bridge), with parts and wiring drawings, in Italian and English. It installs the same images from `firmware/`. The drawings come from the `wires` table in the page: when a pin changes in a firmware, change it there too.
+- `junior/demo/`: the Junior demo, shown inside a tablet the visitor can turn. `app/` is a copy of `www/` from [App-Navigate-Core-Basic](https://github.com/digitalimpresys/App-Navigate-Core-Basic) made by `python3 tools/junior_demo.py`: do not edit it by hand, run the script again when the app changes. `web-demo.js` turns on the app's demo mode in the browser. It loads charts from OpenStreetMap and OpenSeaMap and weather from Open-Meteo.
+- Visit counter: at the bottom of `index.html`, with the free Abacus service, one visit per browser. If it does not answer, nothing is shown.
 - `firmware/<board>.bin`: one image per board, with boot loader, partition table and application merged, written at address 0.
 - `firmware/<board>.json`: the manifest ESP Web Tools reads.
 - `firmware/versions.json`: the versions shown on the page.

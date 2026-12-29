@@ -18,6 +18,7 @@ img{max-width:100%;height:auto}
 .sel{background:#eef5fb}
 .btn{font:inherit;font-weight:700;display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:8px 22px;border:0;border-radius:12px;background:var(--blue);color:#fff;text-decoration:none;cursor:pointer}
 .btn.alt{background:#fff;color:var(--ink)}
+.btn.chiaro{background:#e2eefa;color:var(--ink)}
 .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
 .shot{display:block;width:100%;border-radius:14px;background:#0d1722}
 
@@ -50,6 +51,8 @@ img{max-width:100%;height:auto}
 /* prima schermata */
 .sky{background:linear-gradient(#6fb0e2,#cbe5f6)}
 .sky .lead{font-size:19px;max-width:56ch}
+.visite{display:inline-block;margin:8px 0 0;padding:8px 16px;border-radius:12px;background:#fff}
+.visite b{font-size:20px;font-variant-numeric:tabular-nums}
 .night{background:var(--deep);color:#fff}
 .night a:not(.btn){color:#9fd4ff}
 .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,4vw,56px);align-items:center}

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-en="Navigate Core Junior: try the demo">Navigate Core Junior: prova la demo</title>
+<meta name="description" content="Prova Navigate Core Junior nel browser, su un tablet in verticale o in orizzontale: barche, chat e allarme di collisione simulati nel Golfo di Napoli.">
+<link rel="icon" href="../icona.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../icona-192.png">
+<link rel="stylesheet" href="../../assets/portale.css">
+<style>
+.demo{padding-top:clamp(20px,3vw,36px)}
+.demo h1{font-size:clamp(28px,4vw,42px);margin-bottom:8px}
+.gira{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 20px}
+.gira button{font:inherit;font-weight:600;display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 18px;border:2px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);cursor:pointer}
+.gira button[aria-pressed=true]{border-color:var(--blue);background:#eaf4ff}
+.gira i{display:block;border:2px solid currentColor;border-radius:3px;width:14px;height:20px}
+.gira [data-v=o] i{width:20px;height:14px}
+/* il tablet: le misure le mette lo script in fondo */
+.tablet{margin:0 auto;background:#10161d;border-radius:calc(var(--b)*1.5);padding:var(--b);box-shadow:0 0 0 2px #35414d,0 24px 50px -18px rgba(11,42,69,.55);width:max-content}
+.vetro{position:relative;overflow:hidden;border-radius:calc(var(--b)*.5);background:#0b1118}
+.vetro iframe{display:block;border:0;transform-origin:0 0;position:absolute;left:0;top:0}
+.nota{color:var(--dim);margin:20px auto 0;text-align:center}
+</style>
+</head>
+<body>
+<div class="bar">
+  <a class="home" href="../../"><img src="../icona.svg" alt="" width="34" height="34">Navigate Core</a>
+  <nav aria-label="Navigate">
+    <a href="../../">Home</a>
+    <a href="../../navigate-core/">Navigate Core Major</a>
+    <a href="../" aria-current="true">Navigate Core Junior</a>
+    <a href="../../privacy/"><span class="it">Privacy e contatti</span><span class="en">Privacy and contacts</span></a>
+  </nav>
+  <div class="lang"><button type="button" data-l="it">Italiano</button><button type="button" data-l="en">English</button></div>
+</div>
+<main>
+<section class="band sel demo"><div class="in">
+  <h1><span class="it">Prova Navigate Core Junior</span><span class="en">Try Navigate Core Junior</span></h1>
+  <p><span class="it">È l'app vera, con barche, messaggi e allarmi simulati nel Golfo di Napoli. Toccala come faresti a bordo.</span><span class="en">This is the real app, with simulated boats, messages and alarms in the Bay of Naples. Tap it as you would on board.</span></p>
+  <div class="gira" role="group" aria-label="Tablet">
+    <button type="button" data-v="v"><i aria-hidden="true"></i><span class="it">Verticale</span><span class="en">Portrait</span></button>
+    <button type="button" data-v="o"><i aria-hidden="true"></i><span class="it">Orizzontale</span><span class="en">Landscape</span></button>
+  </div>
+  <div class="tablet" id="tablet"><div class="vetro" id="vetro"><iframe id="app" title="Navigate Core Junior"></iframe></div></div>
+  <p class="nota"><span class="it">Dati simulati: non usarla per navigare.</span><span class="en">Simulated data: not for navigation.</span></p>
+</div></section>
+</main>
+<footer class="site band"><div class="in">
+  <p><span class="it">Navigate Core Major e Navigate Core Junior sono un aiuto alla navigazione: non sostituiscono la vedetta, il VHF, l'AIS e le carte ufficiali.</span><span class="en">Navigate Core Major and Navigate Core Junior are navigation aids: they do not replace a lookout, VHF, AIS and official charts.</span></p>
+  <nav aria-label="Link"><a href="../"><span class="it">Scopri Navigate Core Junior</span><span class="en">Discover Navigate Core Junior</span></a><a href="../../privacy/"><span class="it">Privacy e contatti</span><span class="en">Privacy and contacts</span></a><a href="https://github.com/digitalimpresys">GitHub</a></nav>
+  <p style="margin-top:12px">Tecnoproget s.r.l.</p>
+</div></footer>
+<script src="../../assets/portale.js"></script>
+<script>
+{
+  const app = document.getElementById('app'), vetro = document.getElementById('vetro'), tablet = document.getElementById('tablet');
+  const tasti = document.querySelectorAll('.gira button');
+  let verso = innerWidth > innerHeight ? 'o' : 'v';
+  // L'app vede sempre lo schermo di un tablet; qui viene solo rimpicciolita per stare nella pagina.
+  // Sui telefoni si parte da un tablet più piccolo, così i tasti restano abbastanza grandi.
+  const misura = () => {
+    const largo = tablet.parentElement.clientWidth, piccolo = largo < 700;
+    const bordo = piccolo ? 10 : 20;
+    const [lungo, corto] = piccolo ? [1120, 760] : [1280, 800];
+    const w = verso === 'o' ? lungo : corto, h = verso === 'o' ? corto : lungo;
+    const alto = Math.max(420, document.documentElement.clientHeight - 40);
+    const k = Math.min(1, (largo - 2 * bordo) / w, (alto - 2 * bordo) / h);
+    tablet.style.setProperty('--b', bordo + 'px');
+    vetro.style.width = w * k + 'px'; vetro.style.height = h * k + 'px';
+    app.style.width = w + 'px'; app.style.height = h + 'px'; app.style.transform = `scale(${k})`;
+    tasti.forEach(b => b.setAttribute('aria-pressed', b.dataset.v === verso));
+  };
+  tasti.forEach(b => b.addEventListener('click', () => { verso = b.dataset.v; misura(); }));
+  addEventListener('resize', misura);
+  misura();
+  const apri = () => { app.src = 'app/home.html?l=' + (document.documentElement.lang === 'en' ? 'en' : 'it'); };
+  document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click', apri));
+  apri();
+}
+</script>
+</body>
+</html>
