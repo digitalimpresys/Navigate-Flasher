@@ -5,6 +5,8 @@ const PORTALE = {
   demo: SUL_DOMINIO ? 'https://demo.navigatecore.net/' : 'http://80.211.90.24:8080/',
   // App su Google Play: con online a false i collegamenti spariscono (per esempio se l'app viene ritirata).
   play: {url: 'https://play.google.com/store/apps/details?id=com.navigatecorejunior.app', online: true},
+  // App su App Store (iPhone e iPad). Senza paese nell'indirizzo, Apple apre lo store di chi visita.
+  appstore: {url: 'https://apps.apple.com/app/id6852385735', online: true},
   // Contatti pubblici: finché sono vuoti la pagina dice che arriveranno.
   contatti: {email: 'tecnoproget.italia@gmail.com', telefono: '+39 373 514 2081', indirizzo: ''}
 };
@@ -46,7 +48,8 @@ const PORTALE = {
 
   document.querySelectorAll('a[data-demo]').forEach(a => { a.href = PORTALE.demo; });
 
-  document.querySelectorAll('a[data-play]').forEach(a => { a.href = PORTALE.play.url; a.hidden = !PORTALE.play.online; });
+  for (const s of ['play', 'appstore'])
+    document.querySelectorAll(`a[data-${s}]`).forEach(a => { a.href = PORTALE[s].url; a.hidden = !PORTALE[s].online; });
 
   const box = document.getElementById('dati-contatto'), c = PORTALE.contatti;
   if (box && (c.email || c.telefono || c.indirizzo)) {
