@@ -62,6 +62,7 @@ img{max-width:100%;height:auto}
 .stores img{display:block;height:48px;width:auto;max-width:none}
 .stores .gp img.it{height:62.5px;margin:-7.25px 0}
 .stores .gp img.en{height:71.43px;margin:-11.71px}
+@media(max-width:600px){.stores{justify-content:center}.stores .nome{text-align:center}}
 @media(min-width:900px){.stores{float:right;width:322px;margin:0 0 24px 32px}}
 
 /* le due strade della home */
