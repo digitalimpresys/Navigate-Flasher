@@ -79,6 +79,7 @@
 // Contatore delle visite (Abacus, gratuito): una visita per browser. Se non risponde, il riquadro non compare.
 (async () => {
   const k = 'digitalimpresys-navigatecore/visite';
+  const PRIMA = 124; // visite prima del contatore (Gianni: si parte da 125)
   let nuovo = true;
   try { nuovo = !localStorage.getItem('nc-visita-portale'); } catch (e) {}
   try {
@@ -87,7 +88,7 @@
     const { value } = await r.json();
     if (!Number.isFinite(value)) return;
     try { localStorage.setItem('nc-visita-portale', '1'); } catch (e) {}
-    const n = document.getElementById('visite-n'), scrivi = () => { n.textContent = value.toLocaleString(document.documentElement.lang === 'en' ? 'en' : 'it', { useGrouping: 'always' }); };
+    const n = document.getElementById('visite-n'), scrivi = () => { n.textContent = (value + PRIMA).toLocaleString(document.documentElement.lang === 'en' ? 'en' : 'it', { useGrouping: 'always' }); };
     document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click', scrivi));
     scrivi();
     document.getElementById('visite').hidden = false;
