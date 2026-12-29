@@ -30,6 +30,7 @@
   </div>
   <h1><span class="it">Che impianti ha la tua barca?</span><span class="en">What does your boat have on board?</span></h1>
   <p class="lead"><span class="it">Navigate Core ha due versioni. Una riunisce su uno schermo gli strumenti che hai già. L'altra parte da zero, con il telefono e una radio da pochi euro. Con la radio LoRa, le barche con l'una e con l'altra si vedono e si avvisano tra loro.</span><span class="en">Navigate Core comes in two versions. One brings the instruments you already have onto one screen. The other starts from nothing, with your phone and a low-cost radio. With LoRa radio, boats using either one see and warn each other.</span></p>
+  <p class="visite" id="visite" hidden><b id="visite-n"></b> <span class="it">visite a questo sito</span><span class="en">visits to this site</span></p>
 </div></header>
 
 <section class="band"><div class="in paths">
@@ -45,7 +46,7 @@
     <img class="shot it" src="assets/img/junior-allarme-it.webp" width="1280" height="720" alt="Navigate Core Junior: radar delle barche vicine, carta e allarme di collisione"><img class="shot en" src="assets/img/junior-allarme-en.webp" width="1280" height="720" alt="Navigate Core Junior: radar of nearby boats, chart and collision alarm">
     <h3>Navigate Core Junior</h3>
     <p><span class="it">Un'app gratuita per iPhone, iPad e Android e una piccola scheda radio: posizione, chat con le altre barche e allarme di abbordo, anche senza internet.</span><span class="en">A free app for iPhone, iPad and Android and a small radio board: position, chat with other boats and collision alarm, even without internet.</span></p>
-    <div class="cta"><a class="btn" href="junior/"><span class="it">Scopri Navigate Core Junior</span><span class="en">Discover Navigate Core Junior</span></a></div>
+    <div class="cta"><a class="btn" href="junior/"><span class="it">Scopri Navigate Core Junior</span><span class="en">Discover Navigate Core Junior</span></a><a class="btn chiaro" href="junior/demo/"><span class="it">Prova la demo</span><span class="en">Try the demo</span></a></div>
   </article>
 </div></section>
 
@@ -74,5 +75,25 @@
   <p><span class="it">Apple, il logo Apple e App Store sono marchi di Apple Inc., registrati negli Stati Uniti e in altri Paesi. Google Play e il logo Google Play sono marchi di Google LLC.</span><span class="en">Apple, the Apple logo and App Store are trademarks of Apple Inc., registered in the U.S. and other countries. Google Play and the Google Play logo are trademarks of Google LLC.</span></p>
 </div></footer>
 <script src="assets/portale.js"></script>
+<script>
+// Contatore delle visite (Abacus, gratuito): una visita per browser. Se non risponde, il riquadro non compare.
+(async () => {
+  const k = 'digitalimpresys-navigatecore/visite';
+  const PRIMA = 124; // visite prima del contatore (Gianni: si parte da 125)
+  let nuovo = true;
+  try { nuovo = !localStorage.getItem('nc-visita-portale'); } catch (e) {}
+  try {
+    const r = await fetch('https://abacus.jasoncameron.dev/' + (nuovo ? 'hit/' : 'get/') + k);
+    if (!r.ok) return;
+    const { value } = await r.json();
+    if (!Number.isFinite(value)) return;
+    try { localStorage.setItem('nc-visita-portale', '1'); } catch (e) {}
+    const n = document.getElementById('visite-n'), scrivi = () => { n.textContent = (value + PRIMA).toLocaleString(document.documentElement.lang === 'en' ? 'en' : 'it', { useGrouping: 'always' }); };
+    document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click', scrivi));
+    scrivi();
+    document.getElementById('visite').hidden = false;
+  } catch (e) { /* contatore non raggiungibile */ }
+})();
+</script>
 </body>
 </html>
