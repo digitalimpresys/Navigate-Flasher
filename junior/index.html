@@ -27,7 +27,7 @@ a{color:var(--blue)}
 .hero{background:linear-gradient(#6fb0e2,#cbe5f6 78%);padding:0;position:relative}
 .hero .txt{padding:clamp(20px,4vw,48px) max(5vw,16px) clamp(36px,5vw,64px)}
 .hero .txt p{font-size:19px;max-width:56ch}
-.hero svg{display:block;width:100%;height:clamp(266px,34vw,680px)}
+.hero svg{display:block;width:100%;height:clamp(290px,37vw,740px)}
 .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
 .btn,esp-web-install-button button{font:inherit;font-weight:700;display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border:0;border-radius:12px;background:var(--blue);color:#fff;text-decoration:none;cursor:pointer}
 .btn.alt{background:#fff;color:var(--ink)}
@@ -95,7 +95,7 @@ footer a{color:#9fd4ff}
     <p data-t="lead"></p>
     <div class="cta"><a class="btn" href="#scheda" data-t="cta1"></a><a class="btn alt" href="#opzionali" data-t="cta2"></a></div>
   </div></div>
-  <svg id="sea" viewBox="0 -24 1200 404" preserveAspectRatio="xMidYMax slice" role="img"></svg>
+  <svg id="sea" viewBox="0 -60 1200 440" preserveAspectRatio="xMidYMax slice" role="img"></svg>
 </header>
 
 <main>
@@ -146,7 +146,7 @@ it: {
   lead: 'Una piccola radio LoRa a bordo scambia posizione e messaggi con le altre barche e avvisa se una rotta porta all\'abbordo. Tutto gratuito: app, firmware e schemi, nessun abbonamento.',
   cta1: 'Scegli la scheda', cta2: 'Bussola e NMEA 2000',
   sea: 'Due barche a vela si scambiano posizione e messaggi via radio',
-  m1: 'Entro in porto alle 18', m2: 'Ricevuto, a dopo!',
+  m1: 'Entro in porto|alle 18', m2: 'Ricevuto,|a dopo!',
   pickT: 'Quale scheda usare', pickP: 'Tutte parlano tra loro via radio: ogni barca può avere una scheda diversa. In Europa compra sempre la versione a 868 MHz.',
   parts: 'Componenti', opt: 'facoltativo', wire: 'Schemi di connessione',
   map: 'Dove sono i pin', mapS: 'I colori sono gli stessi degli schemi. Fa fede il numero stampato accanto a ogni pin.',
@@ -169,7 +169,7 @@ en: {
   lead: 'A small LoRa radio on board shares position and messages with other boats and warns you when a course leads to a collision. All free: app, firmware and drawings, no subscription.',
   cta1: 'Choose the board', cta2: 'Compass and NMEA 2000',
   sea: 'Two sailing boats exchange position and messages by radio',
-  m1: 'In port at 18:00', m2: 'Got it, see you!',
+  m1: 'In port|at 18:00', m2: 'Got it,|see you!',
   pickT: 'Which board to use', pickP: 'They all talk to each other by radio: every boat can have a different one. In Europe always buy the 868 MHz version.',
   parts: 'Parts', opt: 'optional', wire: 'Wiring',
   map: 'Where the pins are', mapS: 'Same colours as the drawings. Go by the number printed next to each pin.',
@@ -344,11 +344,12 @@ function render() {
   $('opts').innerHTML = OPTS.map(o => `<article class="opt" id="${o.id}"><div class="two"><div><h2>${tr(o.n)}</h2><p>${tr(o.d)}</p><h3 style="margin-top:24px">${t('parts')}</h3>${parts(o.p)}</div><div style="display:grid;gap:16px">${o.fig()}</div></div>${o.warn ? `<p class="warn">${tr(o.warn)}</p>` : ''}${install(o, tr(o.n))}</article>`).join('');
   $('links').innerHTML = `<a href="../flasher/">${t('all')}</a> · <a href="../privacy/">${lang === 'it' ? 'Privacy e contatti' : 'Privacy and contacts'}</a>`;
   const boat = (x, y, k) => `<g transform="translate(${x} ${y}) scale(${k})"><path d="M246 96Q178 196 124 326H246Z" fill="#ffc928"/><path d="M268 88Q360 186 408 326H268Z" fill="#fff"/><path d="M268 88Q318 190 330 326H268Z" fill="#dfeaf3"/><rect x="247" y="74" width="16" height="276" fill="#c62828"/><path d="M76 342H440Q426 404 382 430H140Q94 404 76 342Z" fill="#1e8fe0"/><path d="M88 372H434Q420 408 382 430H140Q104 410 88 372Z" fill="#1468ab"/></g>`;
-  // nuvoletta ovale: la coda parte dal bordo tra gli angoli a1 e a2 (gradi) e punta in (tx, ty); f = colori ombra, mezza ombra, fondo
-  const say = (id, x, y, rx, ry, a1, a2, tx, ty, s, f, c) => {
-    const at = a => { const r = a * Math.PI / 180; return [x + rx * Math.cos(r), y + ry * Math.sin(r)].map(v => v.toFixed(1)).join(' '); };
-    const d = `M${at(a2)}A${rx} ${ry} 0 1 1 ${at(a1)}L${tx} ${ty}Z`;
-    return `<clipPath id="${id}"><path d="${d}"/></clipPath><g clip-path="url(#${id})"><path d="${d}" fill="${f[0]}"/><ellipse cx="${x + 5}" cy="${y - 5}" rx="${rx}" ry="${ry}" fill="${f[1]}"/><ellipse cx="${x + 10}" cy="${y - 10}" rx="${rx}" ry="${ry}" fill="${f[2]}"/></g><path d="${d}" fill="none" stroke="#0c2236" stroke-width="2.5" stroke-linejoin="round"/><text x="${x}" y="${y + 6}" text-anchor="middle" font-size="19" font-weight="600" fill="${c}">${s}</text>`;
+  // nuvoletta tonda da fumetto, testo su due righe divise da |: la coda parte dal bordo tra gli angoli a1 e a2 (gradi), si piega di k e punta in (tx, ty); f = colori ombra, mezza ombra, fondo
+  const say = (id, x, y, rx, ry, a1, a2, tx, ty, k, s, f, c) => {
+    const at = a => { const r = a * Math.PI / 180; return [x + rx * Math.cos(r), y + ry * Math.sin(r)]; };
+    const p = at(a1), q = at(a2), mid = e => `${((e[0] + tx) / 2 + k).toFixed(1)} ${((e[1] + ty) / 2 + 3).toFixed(1)}`, pt = e => e.map(v => v.toFixed(1)).join(' ');
+    const d = `M${pt(q)}A${rx} ${ry} 0 1 1 ${pt(p)}Q${mid(p)} ${tx} ${ty}Q${mid(q)} ${pt(q)}Z`;
+    return `<clipPath id="${id}"><path d="${d}"/></clipPath><g clip-path="url(#${id})"><path d="${d}" fill="${f[0]}"/><ellipse cx="${x + 5}" cy="${y - 5}" rx="${rx}" ry="${ry}" fill="${f[1]}"/><ellipse cx="${x + 10}" cy="${y - 10}" rx="${rx}" ry="${ry}" fill="${f[2]}"/></g><path d="${d}" fill="none" stroke="#0c2236" stroke-width="2.5" stroke-linejoin="round"/><text text-anchor="middle" font-size="20" font-weight="600" fill="${c}">${s.split('|').map((l, i) => `<tspan x="${x}" y="${y - 5 + i * 24}">${l}</tspan>`).join('')}</text>`;
   };
   $('sea').setAttribute('aria-label', t('sea'));
   $('sea').innerHTML = `<defs><linearGradient id="w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4f97c9"/><stop offset="1" stop-color="#0f4673"/></linearGradient></defs>
@@ -356,7 +357,7 @@ function render() {
 <g fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"><path d="M538 122q12 18 0 36M556 108q22 32 0 64M574 94q32 46 0 92"/><path d="M702 122q-12 18 0 36M684 108q-22 32 0 64M666 94q-32 46 0 92"/></g>
 ${boat(290, 26, .6)}${boat(642, 64, .5)}
 <path d="M0 294q75-14 150 0t150 0 150 0 150 0 150 0 150 0 150 0 150 0V380H0Z" fill="#165586" opacity=".75"/><path d="M0 330q100-16 200 0t200 0 200 0 200 0 200 0 200 0V380H0Z" fill="#0b2a45" opacity=".65"/>
-${say('b1', 528, 20, 122, 40, 108, 124, 474, 94, t('m1'), ['#bccddc', '#dde7f0', '#fff'], '#0c2236')}${say('b2', 770, 46, 101, 38, 58, 78, 790, 112, t('m2'), ['#074a92', '#085cb4', '#0a6fd6'], '#fff')}`;
+${say('b1', 532, 2, 92, 58, 112, 132, 474, 98, 8, t('m1'), ['#bccddc', '#dde7f0', '#fff'], '#0c2236')}${say('b2', 792, 38, 74, 50, 85, 110, 783, 120, 7, t('m2'), ['#074a92', '#085cb4', '#0a6fd6'], '#fff')}`;
   showBoard();
 }
 document.querySelectorAll('.lang button').forEach(b => { b.onclick = () => { lang = b.dataset.l; try { localStorage.setItem('lang', lang); } catch (e) {} render(); }; });
