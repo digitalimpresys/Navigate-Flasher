@@ -28,12 +28,12 @@ BOARDS = [
     ("heltec-v4-modem", "Navigate Linux modem, Heltec V4", "navplotter-linux/firmware/heltec-modem", "heltec_wifi_lora_32_V4", "ESP32-S3", "esp32s3"),
     ("heltec-v2-modem", "Navigate Linux modem, Heltec V2", "navplotter-linux/firmware/heltec-modem", "heltec_wifi_lora_32_V2", "ESP32", "esp32"),
     ("esp32-32e", "Navigate ESP32-32E", "navplotter-esp32-32e", "esp32-32e", "ESP32", "esp32"),
-    ("waveshare-lcd4", "Navigate display, Waveshare LCD 4", "navplotter-waveshare-lcd4", "waveshare-lcd4", "ESP32-S3", "esp32s3"),
+    ("waveshare-lcd4", "Navigate display, Waveshare LCD 4", "navplotter-esp32-s3-touch-lcd-4", "waveshare-lcd4", "ESP32-S3", "esp32s3"),
     ("giroscopio-espnow", "Navigate Giroscopio Esp-Now", "esp-now/giroscopio-bno08x", "esp32dev", "ESP32", "esp32"),
     ("ponte-n2k-espnow", "Navigate Ponte NMEA 2000", "esp-now/ponte-nmea2000", "esp32dev", "ESP32", "esp32"),
 ]
 # Folder names used before a repository was renamed: taken when the new folder is not there
-OLD_FOLDERS = {"navigate-lilygo-tdeck-plus": "plotter-tdeck"}
+OLD_FOLDERS = {"navigate-lilygo-tdeck-plus": "plotter-tdeck", "navplotter-esp32-s3-touch-lcd-4": "navplotter-waveshare-lcd4"}
 
 
 def folder(project):
