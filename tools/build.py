@@ -65,14 +65,20 @@ def version_of(project):
 def run(cmd, cwd=None):
     r = subprocess.run(cmd, cwd=cwd, capture_output=True, text=True)
     if r.returncode != 0:
-        sys.exit("FAILED: %s\n%s\n%s" % (" ".join(cmd), r.stdout[-2000:], r.stderr[-2000:]))
+        raise RuntimeError("FAILED: %s\n%s\n%s" % (" ".join(cmd), r.stdout[-1500:], r.stderr[-1500:]))
 
 
 def main():
     build = "--no-build" not in sys.argv
     os.makedirs(OUT, exist_ok=True)
     summary = []
+    skipped = []
+    try:  # entries of the previous run, kept for a board that fails to build
+        old = {e["id"]: e for e in json.load(open(os.path.join(OUT, "versions.json")))}
+    except Exception:
+        old = {}
     for bid, name, project, env, family, chip in BOARDS:
+      try:
         project = folder(project)
         pdir = os.path.join(PROJECTS, project)
         if build:
@@ -92,17 +98,29 @@ def main():
         json.dump(manifest, open(os.path.join(OUT, bid + ".json"), "w"), indent=1)
         summary.append({"id": bid, "name": name, "version": version, "size": os.path.getsize(image)})
         print("  %-24s %-8s %7d bytes" % (bid, version, os.path.getsize(image)), flush=True)
+      except Exception as e:  # one board must not stop the others: its old files stay on the site
+        print("  SKIPPED %s: %s" % (bid, str(e)[:600]), flush=True)
+        skipped.append(bid)
+        if bid in old:
+            summary.append(old[bid])
 
     bid, project, env = PICO
     pdir = os.path.join(PROJECTS, project)
-    if build:
-        print("building", project, env, flush=True)
-        run([PIO, "run", "-e", env], cwd=pdir)
-    uf2 = os.path.join(pdir, ".pio", "build", env, "firmware.uf2")
-    shutil.copy(uf2, os.path.join(OUT, bid + ".uf2"))
-    summary.append({"id": bid, "name": "Navigate node, Raspberry Pi Pico W", "version": version_of(project), "size": os.path.getsize(uf2)})
-    print("  %-24s %-8s %7d bytes" % (bid, summary[-1]["version"], os.path.getsize(uf2)), flush=True)
+    try:
+        if build:
+            print("building", project, env, flush=True)
+            run([PIO, "run", "-e", env], cwd=pdir)
+        uf2 = os.path.join(pdir, ".pio", "build", env, "firmware.uf2")
+        shutil.copy(uf2, os.path.join(OUT, bid + ".uf2"))
+        summary.append({"id": bid, "name": "Navigate node, Raspberry Pi Pico W", "version": version_of(project), "size": os.path.getsize(uf2)})
+        print("  %-24s %-8s %7d bytes" % (bid, summary[-1]["version"], os.path.getsize(uf2)), flush=True)
+    except Exception as e:
+        print("  SKIPPED %s: %s" % (bid, str(e)[:600]), flush=True)
+        skipped.append(bid)
+        if bid in old:
+            summary.append(old[bid])
     json.dump(summary, open(os.path.join(OUT, "versions.json"), "w"), indent=1)
+    print("\nDONE. Boards left as they were (not built): %s" % (", ".join(skipped) or "none"))
 
 
 if __name__ == "__main__":
