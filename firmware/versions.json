@@ -48,6 +48,12 @@
   "size": 370432
  },
  {
+  "id": "cyd-basic",
+  "name": "Navigate Core Basic, ESP32-32E 2.8\" 240x320 (CYD)",
+  "version": "0.1.0 Navigate Core Basic con la scheda ESP32-32E da 2,8\" 240x320 (CYD): GPS a filo sull'ingresso UART, carta dalla microSD, waypoint e rotte; WiFi proprio (Navigate-nome) con la pagina web e gli accessori; con la radio Heltec V4 (firmware qui sotto) anche barche LoRa e chat",
+  "size": 1444608
+ },
+ {
   "id": "waveshare-lcd4",
   "name": "Navigate Core Basic, Waveshare ESP32-S3-Touch-LCD-4 480x480",
   "version": "0.11.5 Navigate Core Basic con Waveshare ESP32-S3-Touch-LCD-4 480x480 (4\"): GPS, barche LoRa, chat, allarme di abbordo, carta dalla microSD, waypoint; WiFi proprio (Navigate-nome) con la pagina web e gli accessori; con la radio Heltec V4 (firmware qui sotto)",

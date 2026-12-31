@@ -1,0 +1,16 @@
+{
+ "name": "Navigate Core Basic, ESP32-32E 2.8\" 240x320 (CYD)",
+ "version": "0.1.0 Navigate Core Basic con la scheda ESP32-32E da 2,8\" 240x320 (CYD): GPS a filo sull'ingresso UART, carta dalla microSD, waypoint e rotte; WiFi proprio (Navigate-nome) con la pagina web e gli accessori; con la radio Heltec V4 (firmware qui sotto) anche barche LoRa e chat",
+ "new_install_prompt_erase": true,
+ "builds": [
+  {
+   "chipFamily": "ESP32",
+   "parts": [
+    {
+     "path": "cyd-basic.bin",
+     "offset": 0
+    }
+   ]
+  }
+ ]
+}
