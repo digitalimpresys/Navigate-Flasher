@@ -82,6 +82,8 @@ footer a{color:#9fd4ff}
     <a href="../">Home</a>
     <a href="../navigate-core/">Navigate Core Major</a>
     <a href="../junior/" aria-current="page">Navigate Core Junior</a>
+    <a href="../basic/">Navigate Core Basic</a>
+    <a href="../accessori/"><span class="it">Accessori</span><span class="en">Accessories</span></a>
     <a href="../privacy/"><span class="it">Privacy e contatti</span><span class="en">Privacy and contacts</span></a>
   </nav>
   <div class="lang"><button type="button" data-l="it">Italiano</button><button type="button" data-l="en">English</button></div>
@@ -126,7 +128,7 @@ footer a{color:#9fd4ff}
 <section class="band" id="opzionali"><div class="in">
   <h2 data-t="optT"></h2>
   <p data-t="optP"></p>
-  <div id="opts"></div>
+  <div class="pick" id="opts"></div>
 </div></section>
 </main>
 
@@ -160,7 +162,7 @@ it: {
   appS: ['Accendi la scheda, con l\'antenna LoRa montata.', 'Sul telefono scegli la rete WiFi <b>Navigate-</b> seguita dal nome della scheda. La password iniziale è <b>navigate</b>.', negozi() ? `Apri l'app Navigate Core Junior, che avrai già scaricato ${negozi('da', 'dall\'', 'o')}. Senza app, apri <b>http://192.168.4.1</b> nel browser.` : 'Apri <b>http://192.168.4.1</b> nel browser.', 'Nelle impostazioni dai un nome alla barca e cambia la password.', 'Con Android puoi anche collegare la scheda al telefono o al tablet col cavo USB: l\'app lo usa da sola, senza WiFi. Se il tablet non alimenta la scheda (alcuni Samsung), usa un adattatore OTG da USB-C a USB-A.'],
   cardT: 'Metti le carte sulla SD',
   cardS: ['Usa una micro SD da almeno 4 GB, formattata <b>FAT32</b>.', 'Scarica le <a href="https://github.com/digitalimpresys/Navigate-carte/releases/tag/carte-adriatico">carte dell\'Adriatico</a> (circa 1,8 GB) e scompattale nella radice della scheda: deve comparire la cartella <b>tiles</b>.', 'Inserisci la SD a scheda spenta. Sulle Heltec scegli poi la SD come fonte delle carte.', 'Senza SD le carte arrivano da internet, con i dati del telefono.'],
-  optT: 'Opzionali senza fili', optP: 'Ognuno è un ESP32 a parte che trasmette alla scheda principale in ESP-NOW. Non c\'è nulla da abbinare: basta alimentarlo. La scheda principale li sente quando usa la propria rete WiFi, non quando è collegata al WiFi di bordo.',
+  optT: 'Opzionali senza fili', optP: 'Sono schede a parte che trasmettono alla scheda principale in ESP-NOW, in comune con altri sistemi Navigate Core. Le trovi nella pagina Accessori, con componenti, schemi e firmware.',
   foot1: 'Non è un sistema di sicurezza e non sostituisce vedetta, VHF, AIS e carte ufficiali. Vedi solo le barche che usano questo sistema, accese e in portata. Le carte vengono da OpenStreetMap e non hanno le profondità.',
   foot2: 'Non accendere mai una scheda LoRa senza antenna: la radio può danneggiarsi.',
   all: 'Tutti i firmware Navigate'
@@ -183,7 +185,7 @@ en: {
   appS: ['Switch the board on, with the LoRa antenna fitted.', 'On the phone choose the WiFi network <b>Navigate-</b> followed by the board\'s name. The first password is <b>navigate</b>.', negozi() ? `Open the Navigate Core Junior app, downloaded beforehand ${negozi('from', 'from the ', 'or')}. Without the app, open <b>http://192.168.4.1</b> in the browser.` : 'Open <b>http://192.168.4.1</b> in the browser.', 'In the settings name your boat and change the password.', 'On Android you can also plug the board into the phone or tablet with a USB cable: the app uses it by itself, without WiFi. If the tablet does not power the board (some Samsung tablets), use a USB-C to USB-A OTG adapter.'],
   cardT: 'Put the charts on the SD card',
   cardS: ['Use a micro SD of at least 4 GB, formatted <b>FAT32</b>.', 'Download the <a href="https://github.com/digitalimpresys/Navigate-carte/releases/tag/carte-adriatico">Adriatic charts</a> (about 1.8 GB) and unzip them in the root of the card: a folder called <b>tiles</b> must appear.', 'Insert the card with the board off. On the Heltec boards then choose the SD card as chart source.', 'Without a card the charts come from the internet, on the phone\'s data.'],
-  optT: 'Wireless add-ons', optP: 'Each is a separate ESP32 that transmits to the main board over ESP-NOW. There is nothing to pair: just power it. The main board hears them while it uses its own WiFi network, not while it is joined to the boat WiFi.',
+  optT: 'Wireless add-ons', optP: 'They are separate boards that transmit to the main board over ESP-NOW, shared with other Navigate Core systems. You find them on the Accessories page, with parts, drawings and firmware.',
   foot1: 'This is not a safety system and does not replace a lookout, VHF, AIS and official charts. You only see boats that use this system, switched on and in range. The charts come from OpenStreetMap and have no depths.',
   foot2: 'Never power a LoRa board without its antenna: the radio can be damaged.',
   all: 'All Navigate firmware'
@@ -242,38 +244,6 @@ const BOARDS = [
       ['Cavo micro USB dati','Micro USB data cable','Per installare e per alimentare.','To install and to power it.'],P.buz],
    k:L('Se la porta non compare, installa il driver CP210x.','If the port does not appear, install the CP210x driver.')}
 ];
-const WS4 = 'https://github.com/digitalimpresys/Navplotter-Esp32-S3-Touch-LCD-4';
-BOARDS.push({id:'waveshare-lcd4', n:L('Schermo 4" Waveshare + radio Heltec V4','4" Waveshare screen + Heltec V4 radio'),
-   s:L('Uno schermo touch da 4" che fa tutto da solo, con la radio Heltec V4 per GPS e LoRa. Due schede, nessun filo tra loro.','A 4" touch screen that does it all by itself, with the Heltec V4 radio for GPS and LoRa. Two boards, no wire between them.'),
-   st:L('Provato su scheda reale','Tested on real boards'), ok:1, src:WS4,
-   d:L('Waveshare ESP32-S3-Touch-LCD-4 480x480 pixel, con la radio Heltec V4 vicino. La radio prende il GPS e ascolta le barche in LoRa; lo schermo le mostra, calcola distanza e rischio di abbordo, suona l\'allarme e ha la chat. Ha anche una sua rete WiFi (Navigate- seguito dal nome, password navigate): dal telefono apri http://192.168.4.1 e trovi la stessa pagina degli altri nodi, con carta, waypoint, chat e gli interruttori degli accessori. Le carte vanno nella micro SD dello schermo. Il GPS collegato direttamente allo schermo (I2C) non è ancora provato.','Waveshare ESP32-S3-Touch-LCD-4 480x480 pixels, with the Heltec V4 radio nearby. The radio takes the GPS and listens for boats over LoRa; the screen shows them, works out distance and collision risk, sounds the alarm and has the chat. It also has its own WiFi (Navigate- followed by the name, password navigate): from the phone open http://192.168.4.1 and you get the same page as the other nodes, with chart, waypoints, chat and the accessory switches. Charts go on the screen\'s micro SD. A GPS wired straight to the screen (I2C) is not tested yet.'),
-   p:[['Waveshare ESP32-S3-Touch-LCD-4 480x480','Waveshare ESP32-S3-Touch-LCD-4 480x480','Lo schermo touch da 4", 480x480 pixel. Ha già l\'alloggiamento per la micro SD.','The 4" touch screen, 480x480 pixels. It already has the micro SD slot.'],
-      ['Heltec WiFi LoRa 32 V4, 863–928 MHz','Heltec WiFi LoRa 32 V4, 863–928 MHz','La radio: versione per 868 MHz, revisione V4.2 o V4.3, con il modulo GPS Heltec L76K innestato nel connettore GNSS.','The radio: the 868 MHz version, revision V4.2 or V4.3, with the Heltec L76K GPS module plugged into the GNSS connector.'],P.ant,
-      ['Due cavi USB-C dati','Two USB-C data cables','Uno per scheda, per installare e per alimentare da prese USB di bordo.','One per board, to install and to power them from USB sockets on board.'],
-      ['Micro SD','Micro SD card','Per le carte, i waypoint e le impostazioni. Entra nello schermo.','For charts, waypoints and settings. Goes into the screen.',1]],
-   fig:() => `<figure class="map"><svg viewBox="0 0 360 230" role="img" aria-label="Schermo Waveshare e radio Heltec V4"><rect x="14" y="30" width="140" height="170" rx="14" fill="#1d252c" stroke="#3a4650"/><rect x="26" y="44" width="116" height="116" rx="6" fill="#0d151b"/><text x="84" y="108" text-anchor="middle" fill="#9fb4c2" font-size="13">480x480</text><text x="84" y="184" text-anchor="middle" fill="#cfe0ec" font-size="12">Waveshare LCD 4</text><rect x="226" y="62" width="120" height="104" rx="12" fill="#1d252c" stroke="#3a4650"/><text x="286" y="112" text-anchor="middle" fill="#cfe0ec" font-size="13">Heltec V4</text><text x="286" y="130" text-anchor="middle" fill="#9fb4c2" font-size="11">GPS + LoRa</text><path d="M158 114 C 182 90, 202 90, 222 114" fill="none" stroke="#4fb3ff" stroke-width="2" stroke-dasharray="5 5"/><path d="M158 122 C 182 146, 202 146, 222 122" fill="none" stroke="#4fb3ff" stroke-width="2" stroke-dasharray="5 5"/><text x="190" y="196" text-anchor="middle" fill="#4fb3ff" font-size="12">ESP-NOW</text></svg><figcaption>${tr(L('Nessun filo tra le due schede.','No wire between the two boards.'))}</figcaption></figure>`,
-   id2:'heltec-v4-radio', n2:L('radio Heltec V4','Heltec V4 radio'), src2:WS4+'/tree/main/radio-v4',
-   k:L('Se l\'installazione non parte, tieni premuto BOOT mentre colleghi il cavo.','If the installation does not start, hold BOOT pressed while plugging the cable in.'),
-   k2:L('Installa anche il firmware dello schermo, sopra. Dopo l\'installazione premi RST sulla Heltec, altrimenti lo schermo può non sentirla. Non serve nessun driver.','Install the screen firmware above too. After the installation press RST on the Heltec, otherwise the screen may not hear it. No driver needed.')});
-const OPTS = [
-  {id:'giroscopio-espnow', n:L('Bussola magnetica','Magnetic compass'), src:ESPNOW,
-   d:L('Prua anche da fermi, sbandamento e velocità di accostata. Funziona con T-Deck Plus, Heltec V3 e Heltec V4.','Heading even when still, heel and rate of turn. Works with T-Deck Plus, Heltec V3 and Heltec V4.'),
-   p:[['ESP32-WROOM-32','ESP32-WROOM-32','La comune scheda di sviluppo "ESP32 Dev Module".','The common "ESP32 Dev Module" development board.'],
-      ['Sensore BNO08x (BNO080, BNO085 o BNO086)','BNO08x sensor (BNO080, BNO085 or BNO086)','In modo I2C, indirizzo 0x4A. Se il modulo ha i pin PS0, PS1 e ADR, collegali a GND.','In I2C mode, address 0x4A. If the module has PS0, PS1 and ADR pins, connect them to GND.'],
-      ['Alimentazione USB 5 V','5 V USB supply','Una presa USB di bordo.','A USB socket on board.']],
-   fig:() => wire('gyro'),
-   k:L('Montala in piano, con la freccia X verso prua, lontano da ferro, altoparlanti e cavi di corrente. Qualche giro lento della barca la calibra: 2/3 o 3/3 è buono.','Mount it flat, X arrow towards the bow, away from iron, speakers and power cables. A few slow turns of the boat calibrate it: 2/3 or 3/3 is good.')},
-  {id:'ponte-n2k-espnow', n:L('Ponte NMEA 2000','NMEA 2000 bridge'), src:ESPNOW,
-   d:L('Porta nell\'app profondità, velocità, vento, temperature, batteria e navi AIS della rete di bordo. Ascolta soltanto, non trasmette nulla agli strumenti. Provato al banco con un simulatore, non ancora su una barca. Funziona con le Heltec e con il T-Deck Plus.','Brings depth, speed, wind, temperatures, battery and AIS ships from the boat network into the app. It only listens and sends nothing to the instruments. Tested on the bench with a simulator, not yet on a boat. Works with the Heltec boards and the T-Deck Plus.'),
-   p:[['ESP32-WROOM-32','ESP32-WROOM-32','La comune scheda di sviluppo "ESP32 Dev Module".','The common "ESP32 Dev Module" development board.'],
-      ['Modulo CAN SN65HVD230','SN65HVD230 CAN module','A 3,3 V. Sul modulo i pin possono chiamarsi CTX/CRX o TX/RX.','3.3 V. The pins may be called CTX/CRX or TX/RX.'],
-      ['Cavo di derivazione NMEA 2000 e T','NMEA 2000 drop cable and tee','Da un lato il connettore, dall\'altro i fili liberi.','Connector on one end, bare wires on the other.'],
-      ['Alimentazione USB 5 V','5 V USB supply','Una presa USB di bordo, non il filo rosso della rete.','A USB socket on board, not the red wire of the network.']],
-   fig:() => bridge(),
-   warn:L('<b>Togli la resistenza da 120 Ω</b> dal modulo CAN, se c\'è (spesso è marcata 121): la rete di bordo ha già i suoi terminatori. <b>Isola il filo rosso</b>: porta 12 V e brucerebbe l\'ESP32.','<b>Remove the 120 Ω resistor</b> from the CAN module if there is one (often marked 121): the boat network already has its terminators. <b>Insulate the red wire</b>: it carries 12 V and would burn the ESP32.'),
-   k:L('Se la rete ha già una prua, il ponte la manda anche come bussola: in quel caso non accendere anche la bussola magnetica.','If the network already has a heading, the bridge sends it as a compass too: in that case do not switch on the magnetic compass as well.')}
-];
-
 let lang = (navigator.language || 'it').startsWith('it') ? 'it' : 'en', cur = 'heltec-v3-node', versions = {};
 try { lang = localStorage.getItem('lang') || lang; } catch (e) {}
 if (!T[lang]) lang = 'en';
@@ -335,16 +305,15 @@ function tdeck() {
 // ---------- blocks ----------
 const parts = p => `<ul class="parts">${p.map(x => `<li><b>${x[lang === 'it' ? 0 : 1]}${x[4] ? `<em>${t('opt')}</em>` : ''}</b><span>${x[lang === 'it' ? 2 : 3]}</span></li>`).join('')}</ul>`;
 const ver = id => (versions[id] || '').split(' ')[0];
-const install1 = (b, name) => `<div class="install"><div><h3>${t('inst')}: ${name}</h3><ol class="steps"><li>${t('s1')}</li><li>${t('s2')}</li><li>${t('s3')}</li></ol><p>${tr(b.k)}</p></div>
+const install = (b, name) => `<div class="install"><div><h3>${t('inst')}: ${name}</h3><ol class="steps"><li>${t('s1')}</li><li>${t('s2')}</li><li>${t('s3')}</li></ol><p>${tr(b.k)}</p></div>
 <div><esp-web-install-button manifest="../firmware/${b.id}.json"><button slot="activate">${t('install')}</button><span slot="unsupported" class="nosupport">${t('unsup')}</span><span slot="not-allowed" class="nosupport">${t('unsup')}</span></esp-web-install-button>
 <small>${ver(b.id) ? t('version') + ' ' + ver(b.id) + '<br>' : ''}<a href="../firmware/${b.id}.bin" download>${t('bin')}</a>. ${t('binNote')}<br><a href="${b.src}">${t('src')}</a></small></div></div>`;
 
-const install = (b, name) => install1(b, name) + (b.id2 ? install1({id: b.id2, k: b.k2, src: b.src2}, tr(b.n2)) : '');
 function showBoard() {
   const b = BOARDS.find(x => x.id === cur), n = tr(b.n);
   document.querySelectorAll('#pick button').forEach(e => e.setAttribute('aria-pressed', e.dataset.id === cur));
   const map = b.b === 'Heltec V3' || b.b === 'Heltec V4';
-  $('board').innerHTML = `<div class="two"><div><h2>${n}</h2><p>${tr(b.d)}</p><h3 style="margin-top:24px">${t('parts')}</h3>${parts(b.p)}</div><div>${map ? pinmap(b) : b.fig ? b.fig() : b.w ? `<h3>${t('wire')}</h3><p>${t('wireP')}</p><div style="display:grid;gap:16px">${b.w.map(k => wire(k, b.b)).join('')}</div>` : tdeck()}</div></div>`
+  $('board').innerHTML = `<div class="two"><div><h2>${n}</h2><p>${tr(b.d)}</p><h3 style="margin-top:24px">${t('parts')}</h3>${parts(b.p)}</div><div>${map ? pinmap(b) : b.w ? `<h3>${t('wire')}</h3><p>${t('wireP')}</p><div style="display:grid;gap:16px">${b.w.map(k => wire(k, b.b)).join('')}</div>` : tdeck()}</div></div>`
     + (map ? `<h3 style="margin-top:36px;font-size:24px">${t('wire')}</h3><p>${t('wireP')}</p>${b.note ? `<p class="warn">${tr(b.note)}</p>` : ''}` : '')
     + (map ? `<div class="draws">${b.w.map(k => wire(k, b.b)).join('')}</div>` : '') + install(b, n);
 }
@@ -356,7 +325,9 @@ function render() {
   document.querySelectorAll('#pick button').forEach(e => { e.onclick = () => { cur = e.dataset.id; showBoard(); $('board').parentNode.scrollIntoView(); }; });
   $('appSteps').innerHTML = t('appS').map(s => `<li>${s}</li>`).join('');
   $('cardSteps').innerHTML = t('cardS').map(s => `<li>${s}</li>`).join('');
-  $('opts').innerHTML = OPTS.map(o => `<article class="opt" id="${o.id}"><div class="two"><div><h2>${tr(o.n)}</h2><p>${tr(o.d)}</p><h3 style="margin-top:24px">${t('parts')}</h3>${parts(o.p)}</div><div style="display:grid;gap:16px">${o.fig()}</div></div>${o.warn ? `<p class="warn">${tr(o.warn)}</p>` : ''}${install(o, tr(o.n))}</article>`).join('');
+  $('opts').innerHTML = [['giroscopio-espnow', L('Bussola magnetica','Magnetic compass'), L('Prua anche da fermi, sbandamento e velocità di accostata.','Heading even when still, heel and rate of turn.')],
+    ['ponte-n2k-espnow', L('Ponte NMEA 2000','NMEA 2000 bridge'), L('Vento, profondità, velocità e temperature della rete di bordo.','Wind, depth, speed and temperatures from the boat network.')]]
+    .map(a => `<button type="button" onclick="location.href='../accessori/#${a[0]}'"><b>${tr(a[1])}</b><span>${tr(a[2])}</span></button>`).join('');
   $('links').innerHTML = `<a href="../flasher/">${t('all')}</a> · <a href="../privacy/">${lang === 'it' ? 'Privacy e contatti' : 'Privacy and contacts'}</a>`;
   const boat = (x, y, k) => `<g transform="translate(${x} ${y}) scale(${k})"><path d="M246 96Q178 196 124 326H246Z" fill="#ffc928"/><path d="M268 88Q360 186 408 326H268Z" fill="#fff"/><path d="M268 88Q318 190 330 326H268Z" fill="#dfeaf3"/><rect x="247" y="74" width="16" height="276" fill="#c62828"/><path d="M76 342H440Q426 404 382 430H140Q94 404 76 342Z" fill="#1e8fe0"/><path d="M88 372H434Q420 408 382 430H140Q104 410 88 372Z" fill="#1468ab"/></g>`;
   // nuvoletta tonda da fumetto, testo su due righe divise da |: la coda parte dal bordo tra gli angoli a1 e a2 (gradi), si piega di k e punta in (tx, ty); f = colori ombra, mezza ombra, fondo
