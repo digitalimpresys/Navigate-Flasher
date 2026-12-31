@@ -1,0 +1,16 @@
+{
+ "name": "Navigate radio for the Waveshare 480x480, Heltec V4",
+ "version": "0.5.0 Radio per il Waveshare 480x480: GPS e LoRa (barche, chat) verso lo schermo in ESP-NOW. Dopo l'installazione premi RST sulla Heltec",
+ "new_install_prompt_erase": true,
+ "builds": [
+  {
+   "chipFamily": "ESP32-S3",
+   "parts": [
+    {
+     "path": "heltec-v4-radio.bin",
+     "offset": 0
+    }
+   ]
+  }
+ ]
+}

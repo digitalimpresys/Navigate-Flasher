@@ -1,6 +1,6 @@
 {
- "name": "Navigate display, Waveshare LCD 4",
- "version": "0.6.12",
+ "name": "Navigate Core Basic, Waveshare ESP32-S3-Touch-LCD-4 480x480",
+ "version": "0.11.5 Navigate Core Junior con Waveshare ESP32-S3-Touch-LCD-4 480x480 (4\"): GPS, barche LoRa, chat, allarme di abbordo, carta dalla microSD, waypoint; WiFi proprio (Navigate-nome) con la pagina web e gli accessori; con la radio Heltec V4 (firmware qui sotto)",
  "new_install_prompt_erase": true,
  "builds": [
   {

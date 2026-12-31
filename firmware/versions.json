@@ -2,32 +2,26 @@
  {
   "id": "tdeck-plus",
   "name": "Navigate T-Deck Plus",
-  "version": "2026-12-30 Navigate: collegamento via cavo USB con l'app Android, modalità nodo, WiFi stabile, NMEA 2000 e AIS",
+  "version": "2026-12-30 Navigate: collegamento via cavo USB con l'app Android, modalit\u00e0 nodo, WiFi stabile, NMEA 2000 e AIS",
   "size": 1275008
  },
  {
   "id": "heltec-v4-node",
   "name": "Navigate node, Heltec V4",
-  "version": "0.16.1 Navigate Core Basic: collegamento via cavo USB con l'app Android, WiFi più stabile, strumenti NMEA 2000 e navi AIS, pagina web con Strumenti e Vento",
+  "version": "0.16.1 Navigate Core Basic: collegamento via cavo USB con l'app Android, WiFi pi\u00f9 stabile, strumenti NMEA 2000 e navi AIS, pagina web con Strumenti e Vento",
   "size": 1173920
  },
  {
   "id": "heltec-v3-node",
   "name": "Navigate node, Heltec V3",
-  "version": "0.16.1 Navigate Core Basic: collegamento via cavo USB con l'app Android, WiFi più stabile, strumenti NMEA 2000 e navi AIS, pagina web con Strumenti e Vento",
+  "version": "0.16.1 Navigate Core Basic: collegamento via cavo USB con l'app Android, WiFi pi\u00f9 stabile, strumenti NMEA 2000 e navi AIS, pagina web con Strumenti e Vento",
   "size": 1170224
  },
  {
   "id": "heltec-v2-node",
   "name": "Navigate node, Heltec V2",
-  "version": "0.16.1 Navigate Core Basic: collegamento via cavo USB con l'app Android, WiFi più stabile, strumenti NMEA 2000 e navi AIS, pagina web con Strumenti e Vento",
+  "version": "0.16.1 Navigate Core Basic: collegamento via cavo USB con l'app Android, WiFi pi\u00f9 stabile, strumenti NMEA 2000 e navi AIS, pagina web con Strumenti e Vento",
   "size": 1166288
- },
- {
-  "id": "esp32-p4-touch10",
-  "name": "Navigate Core Basic, ESP32-P4 10.1\"",
-  "version": "0.11.0 Navigate Core Basic con schermo 10,1\": carta, barche LoRa e AIS, radar, allarme, chat, bussola, waypoint e rotte, traccia, MOB, WiFi del nodo e di bordo, web app; allarmi sonori dallo speaker; Heltec anche senza fili in WiFi (modem 0.5.0)",
-  "size": 1682176
  },
  {
   "id": "heltec-v3-segnalatore",
@@ -49,15 +43,9 @@
  },
  {
   "id": "heltec-v2-modem",
-  "name": "Navigate Core modem, Heltec V2",
-  "version": "0.5.0 Navigate Core: anche senza fili, in ESP-NOW tramite la 8DI8DO o in WiFi verso il P4 (Navigate Core Basic 10,1\")",
-  "size": 885808
- },
- {
-  "id": "io-8di8do",
-  "name": "Navigate Core, scheda 8DI8DO",
-  "version": "0.3.0 ingressi, uscite, NMEA 2000, ricevitore ESP-NOW (giroscopio e Heltec senza fili)",
-  "size": 827824
+  "name": "Navigate Linux modem, Heltec V2",
+  "version": "0.1.0",
+  "size": 370432
  },
  {
   "id": "esp32-32e",
@@ -67,9 +55,15 @@
  },
  {
   "id": "waveshare-lcd4",
-  "name": "Navigate display, Waveshare LCD 4",
-  "version": "0.6.12",
-  "size": 1261152
+  "name": "Navigate Core Basic, Waveshare ESP32-S3-Touch-LCD-4 480x480",
+  "version": "0.11.5 Navigate Core Basic con Waveshare ESP32-S3-Touch-LCD-4 480x480 (4\"): GPS, barche LoRa, chat, allarme di abbordo, carta dalla microSD, waypoint; WiFi proprio (Navigate-nome) con la pagina web e gli accessori; con la radio Heltec V4 (firmware qui sotto)",
+  "size": 1410960
+ },
+ {
+  "id": "heltec-v4-radio",
+  "name": "Navigate radio for the Waveshare 480x480, Heltec V4",
+  "version": "0.5.0 Radio per il Waveshare 480x480: GPS e LoRa (barche, chat) verso lo schermo in ESP-NOW. Dopo l'installazione premi RST sulla Heltec",
+  "size": 803840
  },
  {
   "id": "giroscopio-espnow",
@@ -86,7 +80,7 @@
  {
   "id": "pico-w",
   "name": "Navigate node, Raspberry Pi Pico W",
-  "version": "0.4.1 + MOB e meteo",
+  "version": "0.4.1",
   "size": 1119744
  }
 ]
