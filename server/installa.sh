@@ -70,7 +70,7 @@ echo "3/5 Scarico il portale"
 curl -fsSL "$ARCHIVIO" | tar xz -C "$tmp" --no-same-owner
 src=$(find "$tmp" -mindepth 1 -maxdepth 1 -type d | head -1)
 mkdir "$tmp/web"
-for d in index.html assets navigate-core junior flasher privacy firmware; do cp -r "$src/$d" "$tmp/web/"; done
+for d in index.html assets navigate-core junior basic accessori flasher privacy firmware; do cp -r "$src/$d" "$tmp/web/"; done
 chmod -R u=rwX,go=rX "$tmp/web"
 mkdir -p "$(dirname "$WEB")"
 rm -rf "$WEB.nuovo"; cp -r "$tmp/web" "$WEB.nuovo"; chmod 755 "$WEB.nuovo"
