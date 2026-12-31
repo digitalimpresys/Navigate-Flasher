@@ -28,7 +28,8 @@ BOARDS = [
     ("heltec-v4-modem", "Navigate Linux modem, Heltec V4", "navplotter-linux/firmware/heltec-modem", "heltec_wifi_lora_32_V4", "ESP32-S3", "esp32s3"),
     ("heltec-v2-modem", "Navigate Linux modem, Heltec V2", "navplotter-linux/firmware/heltec-modem", "heltec_wifi_lora_32_V2", "ESP32", "esp32"),
     ("esp32-32e", "Navigate ESP32-32E", "navplotter-esp32-32e", "esp32-32e", "ESP32", "esp32"),
-    ("waveshare-lcd4", "Navigate display, Waveshare LCD 4", "navplotter-esp32-s3-touch-lcd-4", "waveshare-lcd4", "ESP32-S3", "esp32s3"),
+    ("waveshare-lcd4", "Navigate Core Junior, Waveshare ESP32-S3-Touch-LCD-4 480x480", "navplotter-esp32-s3-touch-lcd-4", "waveshare-lcd4", "ESP32-S3", "esp32s3"),
+    ("heltec-v4-radio", "Navigate radio for the Waveshare 480x480, Heltec V4", "navplotter-esp32-s3-touch-lcd-4/radio-v4", "heltec_wifi_lora_32_V4", "ESP32-S3", "esp32s3"),
     ("giroscopio-espnow", "Navigate Giroscopio Esp-Now", "esp-now/giroscopio-bno08x", "esp32dev", "ESP32", "esp32"),
     ("ponte-n2k-espnow", "Navigate Ponte NMEA 2000", "esp-now/ponte-nmea2000", "esp32dev", "ESP32", "esp32"),
 ]
@@ -43,6 +44,11 @@ def folder(project):
     return os.path.join(top, rest) if rest else top
 
 
+# Text shown after the version on the flasher page, for the boards whose entry has one
+NOTES = {
+    "waveshare-lcd4": "Navigate Core Junior con Waveshare ESP32-S3-Touch-LCD-4 480x480 (4\"): GPS, barche LoRa, chat, allarme di abbordo, carta dalla microSD, waypoint; WiFi proprio (Navigate-nome) con la pagina web e gli accessori; con la radio Heltec V4 (firmware qui sotto)",
+    "heltec-v4-radio": "Radio per il Waveshare 480x480: GPS e LoRa (barche, chat) verso lo schermo in ESP-NOW. Dopo l'installazione premi RST sulla Heltec",
+}
 PICO = ("pico-w", "navplotter-pico-w", "pico-w")
 
 
@@ -93,6 +99,10 @@ def main():
              "0xe000", BOOT_APP0,
              "0x10000", os.path.join(bdir, "firmware.bin")])
         version = version_of(project)
+        if bid in NOTES:
+            version += " " + NOTES[bid]
+        elif bid in old and " " in old[bid]["version"] and old[bid]["version"].split(" ")[0] == version:
+            version = old[bid]["version"]      # same version as the last run: keep the note written by hand
         manifest = {"name": name, "version": version, "new_install_prompt_erase": True,
                     "builds": [{"chipFamily": family, "parts": [{"path": bid + ".bin", "offset": 0}]}]}
         json.dump(manifest, open(os.path.join(OUT, bid + ".json"), "w"), indent=1)

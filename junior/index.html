@@ -242,6 +242,19 @@ const BOARDS = [
       ['Cavo micro USB dati','Micro USB data cable','Per installare e per alimentare.','To install and to power it.'],P.buz],
    k:L('Se la porta non compare, installa il driver CP210x.','If the port does not appear, install the CP210x driver.')}
 ];
+const WS4 = 'https://github.com/digitalimpresys/Navplotter-Esp32-S3-Touch-LCD-4';
+BOARDS.push({id:'waveshare-lcd4', n:L('Schermo 4" Waveshare + radio Heltec V4','4" Waveshare screen + Heltec V4 radio'),
+   s:L('Uno schermo touch da 4" che fa tutto da solo, con la radio Heltec V4 per GPS e LoRa. Due schede, nessun filo tra loro.','A 4" touch screen that does it all by itself, with the Heltec V4 radio for GPS and LoRa. Two boards, no wire between them.'),
+   st:L('Provato su scheda reale','Tested on real boards'), ok:1, src:WS4,
+   d:L('Waveshare ESP32-S3-Touch-LCD-4 480x480 pixel, con la radio Heltec V4 vicino. La radio prende il GPS e ascolta le barche in LoRa; lo schermo le mostra, calcola distanza e rischio di abbordo, suona l\'allarme e ha la chat. Ha anche una sua rete WiFi (Navigate- seguito dal nome, password navigate): dal telefono apri http://192.168.4.1 e trovi la stessa pagina degli altri nodi, con carta, waypoint, chat e gli interruttori degli accessori. Le carte vanno nella micro SD dello schermo. Il GPS collegato direttamente allo schermo (I2C) non è ancora provato.','Waveshare ESP32-S3-Touch-LCD-4 480x480 pixels, with the Heltec V4 radio nearby. The radio takes the GPS and listens for boats over LoRa; the screen shows them, works out distance and collision risk, sounds the alarm and has the chat. It also has its own WiFi (Navigate- followed by the name, password navigate): from the phone open http://192.168.4.1 and you get the same page as the other nodes, with chart, waypoints, chat and the accessory switches. Charts go on the screen\'s micro SD. A GPS wired straight to the screen (I2C) is not tested yet.'),
+   p:[['Waveshare ESP32-S3-Touch-LCD-4 480x480','Waveshare ESP32-S3-Touch-LCD-4 480x480','Lo schermo touch da 4", 480x480 pixel. Ha già l\'alloggiamento per la micro SD.','The 4" touch screen, 480x480 pixels. It already has the micro SD slot.'],
+      ['Heltec WiFi LoRa 32 V4, 863–928 MHz','Heltec WiFi LoRa 32 V4, 863–928 MHz','La radio: versione per 868 MHz, revisione V4.2 o V4.3, con il modulo GPS Heltec L76K innestato nel connettore GNSS.','The radio: the 868 MHz version, revision V4.2 or V4.3, with the Heltec L76K GPS module plugged into the GNSS connector.'],P.ant,
+      ['Due cavi USB-C dati','Two USB-C data cables','Uno per scheda, per installare e per alimentare da prese USB di bordo.','One per board, to install and to power them from USB sockets on board.'],
+      ['Micro SD','Micro SD card','Per le carte, i waypoint e le impostazioni. Entra nello schermo.','For charts, waypoints and settings. Goes into the screen.',1]],
+   fig:() => `<figure class="map"><svg viewBox="0 0 360 230" role="img" aria-label="Schermo Waveshare e radio Heltec V4"><rect x="14" y="30" width="140" height="170" rx="14" fill="#1d252c" stroke="#3a4650"/><rect x="26" y="44" width="116" height="116" rx="6" fill="#0d151b"/><text x="84" y="108" text-anchor="middle" fill="#9fb4c2" font-size="13">480x480</text><text x="84" y="184" text-anchor="middle" fill="#cfe0ec" font-size="12">Waveshare LCD 4</text><rect x="226" y="62" width="120" height="104" rx="12" fill="#1d252c" stroke="#3a4650"/><text x="286" y="112" text-anchor="middle" fill="#cfe0ec" font-size="13">Heltec V4</text><text x="286" y="130" text-anchor="middle" fill="#9fb4c2" font-size="11">GPS + LoRa</text><path d="M158 114 C 182 90, 202 90, 222 114" fill="none" stroke="#4fb3ff" stroke-width="2" stroke-dasharray="5 5"/><path d="M158 122 C 182 146, 202 146, 222 122" fill="none" stroke="#4fb3ff" stroke-width="2" stroke-dasharray="5 5"/><text x="190" y="196" text-anchor="middle" fill="#4fb3ff" font-size="12">ESP-NOW</text></svg><figcaption>${tr(L('Nessun filo tra le due schede.','No wire between the two boards.'))}</figcaption></figure>`,
+   id2:'heltec-v4-radio', n2:L('radio Heltec V4','Heltec V4 radio'), src2:WS4+'/tree/main/radio-v4',
+   k:L('Se l\'installazione non parte, tieni premuto BOOT mentre colleghi il cavo.','If the installation does not start, hold BOOT pressed while plugging the cable in.'),
+   k2:L('Installa anche il firmware dello schermo, sopra. Dopo l\'installazione premi RST sulla Heltec, altrimenti lo schermo può non sentirla. Non serve nessun driver.','Install the screen firmware above too. After the installation press RST on the Heltec, otherwise the screen may not hear it. No driver needed.')});
 const OPTS = [
   {id:'giroscopio-espnow', n:L('Bussola magnetica','Magnetic compass'), src:ESPNOW,
    d:L('Prua anche da fermi, sbandamento e velocità di accostata. Funziona con T-Deck Plus, Heltec V3 e Heltec V4.','Heading even when still, heel and rate of turn. Works with T-Deck Plus, Heltec V3 and Heltec V4.'),
@@ -322,15 +335,16 @@ function tdeck() {
 // ---------- blocks ----------
 const parts = p => `<ul class="parts">${p.map(x => `<li><b>${x[lang === 'it' ? 0 : 1]}${x[4] ? `<em>${t('opt')}</em>` : ''}</b><span>${x[lang === 'it' ? 2 : 3]}</span></li>`).join('')}</ul>`;
 const ver = id => (versions[id] || '').split(' ')[0];
-const install = (b, name) => `<div class="install"><div><h3>${t('inst')}: ${name}</h3><ol class="steps"><li>${t('s1')}</li><li>${t('s2')}</li><li>${t('s3')}</li></ol><p>${tr(b.k)}</p></div>
+const install1 = (b, name) => `<div class="install"><div><h3>${t('inst')}: ${name}</h3><ol class="steps"><li>${t('s1')}</li><li>${t('s2')}</li><li>${t('s3')}</li></ol><p>${tr(b.k)}</p></div>
 <div><esp-web-install-button manifest="../firmware/${b.id}.json"><button slot="activate">${t('install')}</button><span slot="unsupported" class="nosupport">${t('unsup')}</span><span slot="not-allowed" class="nosupport">${t('unsup')}</span></esp-web-install-button>
 <small>${ver(b.id) ? t('version') + ' ' + ver(b.id) + '<br>' : ''}<a href="../firmware/${b.id}.bin" download>${t('bin')}</a>. ${t('binNote')}<br><a href="${b.src}">${t('src')}</a></small></div></div>`;
 
+const install = (b, name) => install1(b, name) + (b.id2 ? install1({id: b.id2, k: b.k2, src: b.src2}, tr(b.n2)) : '');
 function showBoard() {
   const b = BOARDS.find(x => x.id === cur), n = tr(b.n);
   document.querySelectorAll('#pick button').forEach(e => e.setAttribute('aria-pressed', e.dataset.id === cur));
   const map = b.b === 'Heltec V3' || b.b === 'Heltec V4';
-  $('board').innerHTML = `<div class="two"><div><h2>${n}</h2><p>${tr(b.d)}</p><h3 style="margin-top:24px">${t('parts')}</h3>${parts(b.p)}</div><div>${map ? pinmap(b) : b.w ? `<h3>${t('wire')}</h3><p>${t('wireP')}</p><div style="display:grid;gap:16px">${b.w.map(k => wire(k, b.b)).join('')}</div>` : tdeck()}</div></div>`
+  $('board').innerHTML = `<div class="two"><div><h2>${n}</h2><p>${tr(b.d)}</p><h3 style="margin-top:24px">${t('parts')}</h3>${parts(b.p)}</div><div>${map ? pinmap(b) : b.fig ? b.fig() : b.w ? `<h3>${t('wire')}</h3><p>${t('wireP')}</p><div style="display:grid;gap:16px">${b.w.map(k => wire(k, b.b)).join('')}</div>` : tdeck()}</div></div>`
     + (map ? `<h3 style="margin-top:36px;font-size:24px">${t('wire')}</h3><p>${t('wireP')}</p>${b.note ? `<p class="warn">${tr(b.note)}</p>` : ''}` : '')
     + (map ? `<div class="draws">${b.w.map(k => wire(k, b.b)).join('')}</div>` : '') + install(b, n);
 }
