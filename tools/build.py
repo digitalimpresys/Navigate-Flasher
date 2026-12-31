@@ -5,7 +5,8 @@ For each board: runs PlatformIO in its project, merges boot loader, partition ta
 one image (firmware/<id>.bin) and writes the manifest ESP Web Tools reads (firmware/<id>.json).
 The Pico W is not an ESP board: its .uf2 file is copied as it is, to be dragged onto the RPI-RP2 drive.
 
-Run from anywhere: python3 tools/build.py [--no-build]
+Run from anywhere: python3 tools/build.py [--no-build] [--only board-id ...]
+With --only just those boards are built; the others keep their files and their entry.
 """
 import json, os, re, shutil, subprocess, sys
 
@@ -27,7 +28,7 @@ BOARDS = [
     ("heltec-v2-segnalatore", "Segnalatore, Heltec V2", "navplotter-segnalatore", "heltec_wifi_lora_32_V2", "ESP32", "esp32"),
     ("heltec-v4-modem", "Navigate Linux modem, Heltec V4", "navplotter-linux/firmware/heltec-modem", "heltec_wifi_lora_32_V4", "ESP32-S3", "esp32s3"),
     ("heltec-v2-modem", "Navigate Linux modem, Heltec V2", "navplotter-linux/firmware/heltec-modem", "heltec_wifi_lora_32_V2", "ESP32", "esp32"),
-    ("esp32-32e", "Navigate ESP32-32E", "navplotter-esp32-32e", "esp32-32e", "ESP32", "esp32"),
+    ("cyd-basic", "Navigate Core Basic, ESP32-32E 2.8\" 240x320 (CYD)", "navplotter-esp32-32e", "cyd-28", "ESP32", "esp32"),
     ("waveshare-lcd4", "Navigate Core Basic, Waveshare ESP32-S3-Touch-LCD-4 480x480", "navplotter-esp32-s3-touch-lcd-4", "waveshare-lcd4", "ESP32-S3", "esp32s3"),
     ("heltec-v4-radio", "Navigate radio for the Waveshare 480x480, Heltec V4", "navplotter-esp32-s3-touch-lcd-4/radio-v4", "heltec_wifi_lora_32_V4", "ESP32-S3", "esp32s3"),
     ("giroscopio-espnow", "Navigate Giroscopio Esp-Now", "esp-now/giroscopio-bno08x", "esp32dev", "ESP32", "esp32"),
@@ -49,6 +50,7 @@ NOTES = {
     "waveshare-lcd4": "Navigate Core Basic con Waveshare ESP32-S3-Touch-LCD-4 480x480 (4\"): GPS, barche LoRa, chat, allarme di abbordo, carta dalla microSD, waypoint; WiFi proprio (Navigate-nome) con la pagina web e gli accessori; con la radio Heltec V4 (firmware qui sotto)",
     "heltec-v4-radio": "Radio per il Waveshare 480x480: GPS e LoRa (barche, chat) verso lo schermo in ESP-NOW. Dopo l'installazione premi RST sulla Heltec",
 }
+NOTES["cyd-basic"] = "Navigate Core Basic con la scheda ESP32-32E da 2,8\" 240x320 (CYD): GPS a filo sull'ingresso UART, carta dalla microSD, waypoint e rotte; WiFi proprio (Navigate-nome) con la pagina web e gli accessori; con la radio Heltec V4 (firmware qui sotto) anche barche LoRa e chat"
 PICO = ("pico-w", "navplotter-pico-w", "pico-w")
 
 
@@ -76,6 +78,8 @@ def run(cmd, cwd=None):
 
 def main():
     build = "--no-build" not in sys.argv
+    only = sys.argv[sys.argv.index("--only") + 1:] if "--only" in sys.argv else []
+    only = [a for a in only if not a.startswith("--")]
     os.makedirs(OUT, exist_ok=True)
     summary = []
     skipped = []
@@ -84,6 +88,9 @@ def main():
     except Exception:
         old = {}
     for bid, name, project, env, family, chip in BOARDS:
+      if only and bid not in only:
+        if bid in old: summary.append(old[bid])
+        continue
       try:
         project = folder(project)
         pdir = os.path.join(PROJECTS, project)
@@ -115,6 +122,11 @@ def main():
             summary.append(old[bid])
 
     bid, project, env = PICO
+    if only and bid not in only:
+        if bid in old: summary.append(old[bid])
+        json.dump(summary, open(os.path.join(OUT, "versions.json"), "w"), indent=1)
+        print("\nDONE. Built: %s" % ", ".join(only))
+        return
     pdir = os.path.join(PROJECTS, project)
     try:
         if build:

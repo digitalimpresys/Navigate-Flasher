@@ -116,6 +116,12 @@ footer a{color:#9fd4ff}
     <figure style="margin:0"><img src="../assets/img/basic-schermo-radar.webp" width="480" height="480" alt="Navigate Core Basic: radar" loading="lazy" style="display:block;width:100%;height:auto;border-radius:8px"><figcaption><span class="it">Il radar con le barche vicine e la rotta verso il waypoint.</span><span class="en">The radar with nearby boats and the route to the waypoint.</span></figcaption></figure>
     <figure style="margin:0"><img src="../assets/img/basic-schermo-allarme.webp" width="480" height="480" alt="Navigate Core Basic: collision alarm" loading="lazy" style="display:block;width:100%;height:auto;border-radius:8px"><figcaption><span class="it">La bussola e l'allarme di abbordo, con distanza e tempo di massimo avvicinamento.</span><span class="en">The compass and the collision alarm, with distance and time of closest approach.</span></figcaption></figure>
   </div>
+  <h3 style="margin-top:28px"><span class="it">Sullo schermo da 2,8"</span><span class="en">On the 2.8" screen</span></h3>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;max-width:900px">
+    <figure style="margin:0"><img src="../assets/img/cyd-schermo-plancia.webp" width="640" height="480" alt="Navigate Core Basic 2.8 inch: dashboard with compass rose" loading="lazy" style="display:block;width:100%;height:auto;border-radius:8px"><figcaption><span class="it">La plancia: velocità, prua, rosa e destinazione.</span><span class="en">The dashboard: speed, heading, rose and destination.</span></figcaption></figure>
+    <figure style="margin:0"><img src="../assets/img/cyd-schermo-radar.webp" width="640" height="480" alt="Navigate Core Basic 2.8 inch: radar" loading="lazy" style="display:block;width:100%;height:auto;border-radius:8px"><figcaption><span class="it">Il radar, con la radio Heltec V4.</span><span class="en">The radar, with the Heltec V4 radio.</span></figcaption></figure>
+    <figure style="margin:0"><img src="../assets/img/cyd-schermo-allarme.webp" width="640" height="480" alt="Navigate Core Basic 2.8 inch: collision alarm" loading="lazy" style="display:block;width:100%;height:auto;border-radius:8px"><figcaption><span class="it">L'allarme di abbordo.</span><span class="en">The collision alarm.</span></figcaption></figure>
+  </div>
 </div></section>
 <section class="band" id="telefono"><div class="in">
   <h2><span class="it">La pagina sul telefono</span><span class="en">The page on the phone</span></h2>
@@ -159,7 +165,7 @@ it: {
   cta1: 'Scegli la scheda', ctaDemo: '', cta2: 'Accessori',
   sea: 'Due barche a vela si scambiano posizione e messaggi via radio',
   m1: 'Entro in porto|alle 18', m2: 'Ricevuto,|a dopo!',
-  pickT: 'La scheda', pickP: 'Per ora uno schermo solo, il Waveshare 480x480. Parla via radio con le altre barche Navigate Core. In Europa compra sempre la radio a 868 MHz.',
+  pickT: 'La scheda', pickP: 'Due schermi: il Waveshare 480x480 da 4" e la scheda ESP32-32E da 2,8" (la CYD), più piccola ed economica. Con la radio Heltec V4 parlano con le altre barche Navigate Core. In Europa compra sempre la radio a 868 MHz.',
   parts: 'Componenti', opt: 'facoltativo', wire: 'Schemi di connessione',
   map: 'Dove sono i pin', mapS: 'I colori sono gli stessi degli schemi. Fa fede il numero stampato accanto a ogni pin.',
   wireP: 'Collega con la scheda spenta. 3V3 e GND sono in comune: più moduli possono partire dallo stesso pin.',
@@ -182,7 +188,7 @@ en: {
   cta1: 'Choose the board', ctaDemo: '', cta2: 'Accessories',
   sea: 'Two sailing boats exchange position and messages by radio',
   m1: 'In port|at 18:00', m2: 'Got it,|see you!',
-  pickT: 'The board', pickP: 'For now a single screen, the Waveshare 480x480. It talks by radio to the other Navigate Core boats. In Europe always buy the 868 MHz radio.',
+  pickT: 'The board', pickP: 'Two screens: the 4" Waveshare 480x480 and the 2.8" ESP32-32E board (the CYD), smaller and cheaper. With the Heltec V4 radio they talk to the other Navigate Core boats. In Europe always buy the 868 MHz radio.',
   parts: 'Parts', opt: 'optional', wire: 'Wiring',
   map: 'Where the pins are', mapS: 'Same colours as the drawings. Go by the number printed next to each pin.',
   wireP: 'Wire with the board switched off. 3V3 and GND are shared: several modules can start from the same pin.',
@@ -221,6 +227,7 @@ const wires = {
   bno4: {m:'chip', n:L('Bussola BNO08x','BNO08x compass'), o:1, w:[['3V3','VIN','v'],['GND','GND','g'],['43','SDA','a'],['44','SCL','b']]},
   gps2: {m:'gps', n:L('Modulo GPS','GPS module'), w:[['3V3','VCC','v'],['GND','GND','g'],['17','RX','a'],['23','TX','c']]},
   buz2: {m:'buz', n:L('Cicalino','Buzzer'), o:1, w:[['13','+','b'],['GND','−','g']]},
+  gpscyd: {m:'gps', n:L('Modulo GPS','GPS module'), w:[['3V3','VCC','v'],['GND','GND','g'],['IO35','TX','c']]},
   gyro: {m:'chip', b:'ESP32', n:L('Sensore BNO08x','BNO08x sensor'), w:[['3V3','VIN','v'],['GND','GND','g'],['21','SDA','a'],['22','SCL','b']]}
 };
 const J3 = ['GND','3V3','3V3','37','46','45','42','41','40','39','38','1','2','3','4','5','6','7'];
@@ -236,6 +243,15 @@ const BOARDS = [
       ['Cavo USB-C dati','USB-C data cable','Per installare il firmware.','To install the firmware.'],
       ['Micro SD','Micro SD card','Per le carte, i waypoint e le impostazioni. Entra nello schermo.','For charts, waypoints and settings. Goes into the screen.',1]],
    fig:() => `<figure><img src="../assets/img/basic-waveshare-retro.webp" alt="${lang==='it'?'Retro del Waveshare 480x480 con i morsetti e l\'alloggiamento SD':'Back of the Waveshare 480x480 with its terminals and SD slot'}" loading="lazy" style="display:block;width:100%;height:auto;border-radius:8px"><figcaption>${lang==='it'?'Il retro: morsetti per alimentazione 7–36 V, RS485, CAN e I2C, e alloggiamento micro SD.':'The back: terminals for 7–36 V power, RS485, CAN and I2C, and the micro SD slot.'}</figcaption></figure>`,
+   k:L('Se l\'installazione non parte, tieni premuto BOOT mentre colleghi il cavo.','If the installation does not start, hold BOOT pressed while plugging the cable in.')}
+  ,{id:'cyd-basic', n:L('ESP32-32E 2,8" 240x320 (CYD)','ESP32-32E 2.8" 240x320 (CYD)'), s:L('Schermo touch da 2,8" economico: GPS a filo, carta, waypoint; con la radio anche barche e chat.','Cheap 2.8" touch screen: wired GPS, chart, waypoints; with the radio also boats and chat.'),
+   st:L('Provato su scheda reale','Tested on a real board'), ok:1, src:'https://github.com/digitalimpresys/Navplotter-esp32-32e', b:'ESP32-32E', w:['gpscyd'],
+   d:L('La scheda ESP32-32E con schermo da 2,8" 240x320, detta CYD, con la stessa grafica e lo stesso sistema del Waveshare 480x480. Da sola è un navigatore: posizione dal GPS a filo, carta dalla micro SD, waypoint e rotte, WiFi proprio con la pagina web e il cicalino. Aggiungendo la radio Heltec V4 (la stessa del 480x480) arrivano anche barche vicine, radar, allarme di abbordo e chat. Il GPS a filo va sull\'ingresso IO35: del modulo serve solo il filo TX. Non ha PSRAM: la carta ha colori un po\' ridotti.','The ESP32-32E board with a 2.8" 240x320 screen, known as the CYD, with the same look and system as the Waveshare 480x480. On its own it is a navigator: position from the wired GPS, chart from the micro SD, waypoints and routes, its own WiFi with the web page, and the buzzer. Add the Heltec V4 radio (the same as for the 480x480) and you also get nearby boats, radar, collision alarm and chat. The wired GPS goes on input IO35: only the module\'s TX wire is needed. It has no PSRAM: the chart colours are a little reduced.'),
+   p:[['Scheda ESP32-32E con schermo da 2,8" (CYD)','ESP32-32E board with 2.8" screen (CYD)','Schermo 240x320 resistivo, alloggiamento micro SD, USB-C e altoparlantino già a bordo (modello HSD028309).','240x320 resistive screen, micro SD slot, USB-C and small speaker on board (model HSD028309).'],
+      ['Modulo GPS NMEA, 9600 baud','NMEA GPS module, 9600 baud','Per esempio un NEO-M8N. Solo il filo TX del modulo va sul pin IO35 del connettore piccolo, più 3,3 V e GND.','For example a NEO-M8N. Only the module\'s TX wire goes to pin IO35 on the small connector, plus 3.3 V and GND.'],
+      ['Micro SD','Micro SD card','Per le carte, i waypoint e le impostazioni. Almeno 4 GB, FAT32.','For charts, waypoints and settings. At least 4 GB, FAT32.'],
+      ['Cavo USB-C dati','USB-C data cable','Per installare il firmware e per alimentare.','To install the firmware and to power the board.'],
+      ['Radio e GPS, Heltec V4','Radio and GPS, Heltec V4','Per barche LoRa, radar e chat. Componenti e firmware sono nella pagina Accessori.','For LoRa boats, radar and chat. Parts and firmware are on the Accessories page.',1]],
    k:L('Se l\'installazione non parte, tieni premuto BOOT mentre colleghi il cavo.','If the installation does not start, hold BOOT pressed while plugging the cable in.')}
 ];
 let lang = (navigator.language || 'it').startsWith('it') ? 'it' : 'en', cur = 'waveshare-lcd4', versions = {};
