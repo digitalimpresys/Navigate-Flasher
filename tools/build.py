@@ -28,7 +28,7 @@ BOARDS = [
     ("heltec-v4-modem", "Navigate Linux modem, Heltec V4", "navplotter-linux/firmware/heltec-modem", "heltec_wifi_lora_32_V4", "ESP32-S3", "esp32s3"),
     ("heltec-v2-modem", "Navigate Linux modem, Heltec V2", "navplotter-linux/firmware/heltec-modem", "heltec_wifi_lora_32_V2", "ESP32", "esp32"),
     ("esp32-32e", "Navigate ESP32-32E", "navplotter-esp32-32e", "esp32-32e", "ESP32", "esp32"),
-    ("waveshare-lcd4", "Navigate Core Junior, Waveshare ESP32-S3-Touch-LCD-4 480x480", "navplotter-esp32-s3-touch-lcd-4", "waveshare-lcd4", "ESP32-S3", "esp32s3"),
+    ("waveshare-lcd4", "Navigate Core Basic, Waveshare ESP32-S3-Touch-LCD-4 480x480", "navplotter-esp32-s3-touch-lcd-4", "waveshare-lcd4", "ESP32-S3", "esp32s3"),
     ("heltec-v4-radio", "Navigate radio for the Waveshare 480x480, Heltec V4", "navplotter-esp32-s3-touch-lcd-4/radio-v4", "heltec_wifi_lora_32_V4", "ESP32-S3", "esp32s3"),
     ("giroscopio-espnow", "Navigate Giroscopio Esp-Now", "esp-now/giroscopio-bno08x", "esp32dev", "ESP32", "esp32"),
     ("ponte-n2k-espnow", "Navigate Ponte NMEA 2000", "esp-now/ponte-nmea2000", "esp32dev", "ESP32", "esp32"),
