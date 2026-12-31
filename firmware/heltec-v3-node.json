@@ -1,6 +1,6 @@
 {
  "name": "Navigate node, Heltec V3",
- "version": "0.16.1 Navigate Core Basic: collegamento via cavo USB con l'app Android, WiFi più stabile, strumenti NMEA 2000 e navi AIS, pagina web con Strumenti e Vento",
+ "version": "0.16.1",
  "new_install_prompt_erase": true,
  "builds": [
   {
