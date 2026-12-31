@@ -46,7 +46,7 @@ def folder(project):
 
 # Text shown after the version on the flasher page, for the boards whose entry has one
 NOTES = {
-    "waveshare-lcd4": "Navigate Core Junior con Waveshare ESP32-S3-Touch-LCD-4 480x480 (4\"): GPS, barche LoRa, chat, allarme di abbordo, carta dalla microSD, waypoint; WiFi proprio (Navigate-nome) con la pagina web e gli accessori; con la radio Heltec V4 (firmware qui sotto)",
+    "waveshare-lcd4": "Navigate Core Basic con Waveshare ESP32-S3-Touch-LCD-4 480x480 (4\"): GPS, barche LoRa, chat, allarme di abbordo, carta dalla microSD, waypoint; WiFi proprio (Navigate-nome) con la pagina web e gli accessori; con la radio Heltec V4 (firmware qui sotto)",
     "heltec-v4-radio": "Radio per il Waveshare 480x480: GPS e LoRa (barche, chat) verso lo schermo in ESP-NOW. Dopo l'installazione premi RST sulla Heltec",
 }
 PICO = ("pico-w", "navplotter-pico-w", "pico-w")
