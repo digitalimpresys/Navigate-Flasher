@@ -8,7 +8,7 @@ const PORTALE = {
   // App su App Store (iPhone e iPad). Senza paese nell'indirizzo, Apple apre lo store di chi visita.
   appstore: {url: 'https://apps.apple.com/app/id6852385735', online: true},
   // Contatti pubblici: finché sono vuoti la pagina dice che arriveranno.
-  contatti: {email: 'tecnoproget.italia@gmail.com', telefono: '+39 373 514 2081', indirizzo: ''}
+  contatti: {email: 'digital.impresys@gmail.com', telefono: '+39 373 514 2081', indirizzo: ''}
 };
 {
   const root = document.documentElement;
