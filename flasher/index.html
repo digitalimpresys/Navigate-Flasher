@@ -219,5 +219,6 @@ document.querySelectorAll('.lang button').forEach(b => { b.onclick = () => { lan
 fetch('../firmware/versions.json').then(r => r.json()).then(j => { j.forEach(v => { versions[v.id] = v.version; }); render(); }).catch(render);
 render();
 </script>
+<script src="../assets/secondwavee.js"></script>
 </body>
 </html>
